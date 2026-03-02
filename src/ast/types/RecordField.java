@@ -1,0 +1,25 @@
+package ast.types;
+
+import ast.AbstractLocatable;
+import util.ArgumentsCheck;
+
+public class RecordField extends AbstractLocatable {
+
+    public String name;
+    public Type type;
+
+    public RecordField(int line, int column, Type type, String name) {
+        super(line, column);
+
+        ArgumentsCheck.isNotNull(type);
+        ArgumentsCheck.isNotNull(name);
+
+        this.name = name;
+        this.type = type;
+    }
+
+    @Override
+    public String toString() {
+        return name + ":" + " " + type.getClass().getSimpleName();
+    }
+}

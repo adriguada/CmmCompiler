@@ -8,22 +8,45 @@ grammar Cmm;
     import ast.types.*;
 }
 
-program: definition+ 'void' 'main' '(' (builtin ID (',' builtin ID)*)? ')' '{'(varDefiniton|statement)*'}' EOF
+program returns [Program ast]
+        locals [List<VarDefinition> params = new ArrayList<>(),
+                List<Statement> stmts = new ArrayList<>(),
+                List<VarDefinition> vars = new ArrayList<>(),
+                List<Definition> defs = new ArrayList<>()]:
+
+         (def=definitions {$defs.addAll($def.ast); } )*
+         'void' id=MAIN '(' (bi1=builtin id1=ID { $params.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $bi1.ast, $id1.text)); }
+         (',' bi2=builtin id2=ID { $params.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $bi2.ast, $id2.text)); } )*)? ')'
+         '{'(vd=varDefinitions { $vars.addAll($vd.ast); } | st=statements { $stmts.addAll($st.ast); } )* '}' EOF
+         { $ast = new Program(new FuncDefinition($id.getLine(), $id.getCharPositionInLine()+1, null, $id.text, $params, $stmts, $vars), $defs); }
        ;
 
-definition: (type | 'void') ID '(' (builtin ID (',' builtin ID)*)? ')' '{'(varDefiniton|statement)*'}'
-          | varDefiniton
+definitions returns [List<Definition> ast = new ArrayList<>()]
+           locals [List<VarDefinition> params = new ArrayList<>(),
+                   List<Statement> stmts = new ArrayList<>(),
+                   List<VarDefinition> vars = new ArrayList<>(),
+                   Type returnType]:
+
+            (type { $returnType = $type.ast; } | 'void' { $returnType = null; } )
+            id=ID '(' (bi1=builtin id1=ID { $params.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $bi1.ast, $id1.text)); }
+            (',' bi2=builtin id2=ID { $params.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $bi2.ast, $id2.text)); } )*)? ')'
+            '{'(vd=varDefinitions { $vars.addAll($vd.ast); } | st=statements { $stmts.addAll($st.ast); } )* '}'
+            { $ast.add(new FuncDefinition($id.getLine(), $id.getCharPositionInLine()+1, $returnType, $id.text, $params, $stmts, $vars)); }
+          | varDefinitions    { $ast.addAll($varDefinitions.ast); }
           ;
 
-varDefiniton: type ID (',' ID)* ';'
-            ;
+varDefinitions returns [List<VarDefinition> ast = new ArrayList<>()]:
+                type id1=ID { $ast.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $type.ast, $id1.text)); }
+                (',' id2=ID { $ast.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $type.ast, $id2.text)); } )* ';'
+              ;
 
 type returns [Type ast]
-     locals [List<RecordField> fields]:
-      'struct' '{' (type id1=ID { $fields.add(new RecordField($type.getLine(), $type.getCharPositionInLine()+1, $type.ast, $id1.text)); }
-      (',' id2=ID { $fields.add(new RecordField($type.getLine(), $type.getCharPositionInLine()+1, $type.ast, $id2.text)); } )* ';')* '}'
+     locals [List<RecordField> fields = new ArrayList<>()]:
+
+      'struct' '{' (type id1=ID { $fields.add(new RecordField($id1.getLine(), $id1.getCharPositionInLine()+1, $type.ast, $id1.text)); }
+      (',' id2=ID { $fields.add(new RecordField($id2.getLine(), $id2.getCharPositionInLine()+1, $type.ast, $id2.text)); } )* ';')* '}'
       { $ast = new RecordType($fields); }
-    | type '[' e1=expression ']'    { $ast = new ArrayType($type.ast, $e1.ast); }
+    | t1=type '[' e1=expression ']'    { $ast = new ArrayType($t1.ast, $e1.ast); }
     | builtin    { $ast = $builtin.ast; }
     ;
 
@@ -33,32 +56,32 @@ builtin returns [Type ast]:
        | 'double'    { $ast = new DoubleType(); }
        ;
 
-statement returns [Statement ast]
-          locals [List<Expression> expressions]:
-           'return' e1=expression ';'    { $ast = new Return($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast); }
-         | 'read' e1=expression    { $expressions.add($e1.ast); } (',' e2=expression { $expressions.add($e2.ast); } )* ';'
-            { $ast = new Read($ast.getLine(), $ast.getCharPositionInLine()+1, $expressions); }
-         | 'write' e1=expression    { $expressions.add($e1.ast); } (',' e2=expression { $expressions.add($e2.ast); } )* ';'
-                     { $ast = new Write($ast.getLine(), $ast.getCharPositionInLine()+1, $expressions); }
-         | 'while' '(' e1=expression ')' block    { $ast = new While($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $block.ast); }
-         | 'if' '(' e1=expression ')' b1=block { $ast = new IfElse($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $b1.ast); }
-         ('else' b2=block)? // TODO
-         | e1=expression '=' e2=expression ';'
-         | ID '(' (e1=expression (',' e2=expression)*)? ')' ';'
+statements returns [List<Statement> ast = new ArrayList<>()]:
+
+           stmt='return' e1=expression ';'    { $ast.add(new Return($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast)); }
+         | stmt='read' e1=expression    { $ast.add(new Read($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast)); }
+         (',' e2=expression { $ast.add(new Read($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e2.ast)); } )* ';'
+         | stmt='write' e1=expression    { $ast.add(new Write($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast)); }
+         (',' e2=expression { $ast.add(new Write($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e2.ast)); } )* ';'
+         | stmt='while' '(' e1=expression ')' block    { $ast.add(new While($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $block.ast)); }
+         | stmt='if' '(' e1=expression ')' b1=block    { $ast.add(new IfElse($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $b1.ast)); }
+         | stmt='if' '(' e1=expression ')' b1=block 'else' b2=block    { $ast.add(new IfElse($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $b1.ast, $b2.ast)); }
+         | e1=expression '=' e2=expression ';'    { $ast.add(new Assignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast)); }
+         | funcInvocation ';'    { $ast.add($funcInvocation.ast); }
          ;
 
-expression returns [Expressions ast]:
+expression returns [Expression ast]:
             '(' e1=expression ')'    { $ast = $e1.ast; }
-          | '(' bi=builtin ')' e1=expression    { $ast = new Cast($bi.getLine(), $bi.getCharPositionInLine()+1, $bi.ast, $e1.ast); }
+          | '(' bi=builtin ')' e1=expression    { $ast = new Cast($e1.ast.getLine(), $e1.ast.getColumn(), $bi.ast, $e1.ast); }
           | funcInvocation    { $ast = $funcInvocation.ast; }
-          | e1=expression '[' e2=expression ']'    { $ast = new Indexing($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $e2.ast); }
-          | e1=expression '.' ID    { $ast = new FieldAccess($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $ID.text); }
-          | e1=expression op=('*'|'/'|'%') e2=expression    { $ast = new Arithmetic($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $op.text, $e2.ast); }
-          | e1=expression op=('+'|'-') e2=expression    { $ast = new Arithmetic($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $op.text, $e2.ast); }
-          | e1=expression op=('>'|'<'|'=='|'<='|'>='|'!=') e2=expression    { $ast = new Comparison($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $op.text, $e2.ast); }
-          | e1=expression op=('||'|'&&') e2=expression    { $ast = new Logical($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast, $op.text, $e2.ast); }
-          | '-' e1=expression    { $ast = new UnaryMinus($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast); }
-          | '!' e1=expression    { $ast = new Negation($e1.getLine(), $e1.getCharPositionInLine()+1, $e1.ast); }
+          | e1=expression '[' e2=expression ']'    { $ast = new Indexing($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast); }
+          | e1=expression '.' ID    { $ast = new FieldAccess($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $ID.text); }
+          | e1=expression op=('*'|'/'|'%') e2=expression    { $ast = new Arithmetic($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
+          | e1=expression op=('+'|'-') e2=expression    { $ast = new Arithmetic($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
+          | e1=expression op=('>'|'<'|'=='|'<='|'>='|'!=') e2=expression    { $ast = new Comparison($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
+          | e1=expression op=('||'|'&&') e2=expression    { $ast = new Logical($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
+          | '-' e1=expression    { $ast = new UnaryMinus($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast); }
+          | '!' e1=expression    { $ast = new Negation($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast); }
           | ID    { $ast = new Variable($ID.getLine(), $ID.getCharPositionInLine()+1, $ID.text); }
           | i1=INT_CONSTANT    { $ast = new IntLiteral($i1.getLine(), $i1.getCharPositionInLine()+1, LexerHelper.lexemeToInt($i1.text)); }
           | r1=REAL_CONSTANT    { $ast = new DoubleLiteral($r1.getLine(), $r1.getCharPositionInLine()+1, LexerHelper.lexemeToDouble($r1.text)); }
@@ -67,14 +90,18 @@ expression returns [Expressions ast]:
 
 funcInvocation returns [FuncInvocation ast]
                locals [List<Expression> params = new ArrayList<Expression>()]:
+
                 ID '(' (e1=expression { $params.add($e1.ast); } (',' e2=expression { $params.add($e2.ast); } )*)? ')'
                     { $ast = new FuncInvocation($ID.getLine(), $ID.getCharPositionInLine()+1, $ID.text, $params); }
               ;
 
 block returns [List<Statement> ast = new ArrayList<>()]:
-       statement { $ast.add($statement.ast); }
-     | '{' (statement { $ast.add($statement.ast); } )* '}'
+       statements { $ast.addAll($statements.ast); }
+     | '{' (statements { $ast.addAll($statements.ast); } )* '}'
      ;
+
+MAIN: 'main'
+    ;
 
 ID: '_' (DIGIT | LETTER | '_')* (DIGIT | LETTER)+
           | LETTER (DIGIT | LETTER | '_')*
@@ -100,7 +127,7 @@ WHITE_SPACE: [ \n\r\t]+ -> skip
 LINE_COMMENT: '//' ~[\n\r]* -> skip
             ;
 BLOCK_COMMENT: '/*' .*? '*/' -> skip
-                  ;
+             ;
 
 fragment MANTISSA: [eE] [+-]? DIGIT+
                  ;
