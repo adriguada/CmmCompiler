@@ -9,16 +9,33 @@ public class ArrayType implements Type {
 
     public ArrayType(Type of, Expression size) {
         ArgumentsCheck.isNotNull(of);
-        ArgumentsCheck.isNotNull(size);
+
+        // TODO comprobar que size no sea negativo, lanzando ErrorType tal vez?
+        // Ademas size debe ser un IntLiteral
+
         this.size = size;
         this.of = of;
+    }
+
+    public static ArrayType create(Type of, Expression size) {
+
+        // TODO esto funciona para vectores de 2 dimensiones, pero no para vectores de más de 2
+
+        if (of instanceof ArrayType) {
+            Expression sizeExpr = ((ArrayType) of).size;
+            ((ArrayType) of).size = size;
+            return new ArrayType(of, sizeExpr);
+
+        }
+
+        return new ArrayType(of, size);
     }
 
     @Override
     public String toString() {
         return of.getClass().getSimpleName()
                 + " [ "
-                + size.getClass().getSimpleName()
+                + size
                 + " ]";
     }
 }

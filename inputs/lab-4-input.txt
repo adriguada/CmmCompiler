@@ -22,10 +22,13 @@ void main() {
   // * Record
   struct {
     int integer;
+    // double integer; // TEST already defined record field
     char character;
   } pair;
   // * Array
   int[10][5] vector;
+  // int [3+2] wrongVector; // TEST size different from IntLiteral expression
+  // int[1][2][3] newVector; // TEST >2 dimension array creation
   
   i=0;
   j=0;

@@ -41,12 +41,33 @@ varDefinitions returns [List<VarDefinition> ast = new ArrayList<>()]:
               ;
 
 type returns [Type ast]
-     locals [List<RecordField> fields = new ArrayList<>()]:
+     locals [List<RecordField> fields = new ArrayList<>(),
+             RecordField rfield]:
 
-      'struct' '{' (type id1=ID { $fields.add(new RecordField($id1.getLine(), $id1.getCharPositionInLine()+1, $type.ast, $id1.text)); }
-      (',' id2=ID { $fields.add(new RecordField($id2.getLine(), $id2.getCharPositionInLine()+1, $type.ast, $id2.text)); } )* ';')* '}'
+      'struct' '{' (type id1=ID {
+                                    $rfield = new RecordField($id1.getLine(), $id1.getCharPositionInLine()+1, $type.ast, $id1.text);
+                                    if ($fields.contains($rfield))
+                                        new ErrorType($id1.getLine(), $id1.getCharPositionInLine()+1, ("Field '" + $id1.text + "' has already been defined in this record"));
+                                    else
+                                        $fields.add($rfield);
+                                }
+      (',' id2=ID {
+                        $rfield = new RecordField($id2.getLine(), $id2.getCharPositionInLine()+1, $type.ast, $id2.text);
+                        if ($fields.contains($rfield))
+                            new ErrorType($id2.getLine(), $id2.getCharPositionInLine()+1, ("Field '" + $id2.text + "' has already been defined in this record"));
+                        else
+                            $fields.add($rfield);
+                  } )* ';')* '}'
       { $ast = new RecordType($fields); }
-    | t1=type '[' e1=expression ']'    { $ast = new ArrayType($t1.ast, $e1.ast); }
+    | t1=type '[' e1=expression ']'    {
+                                            if ($e1.ast instanceof IntLiteral)
+                                                if (((IntLiteral) $e1.ast).value >= 0)
+                                                    $ast = ArrayType.create($t1.ast, $e1.ast);
+                                                else
+                                                    new ErrorType($e1.ast.getLine(), $e1.ast.getColumn(), "The size of an array must be a positive number");
+                                            else
+                                                new ErrorType($e1.ast.getLine(), $e1.ast.getColumn(), "The size of an array must be an int");
+                                       }
     | builtin    { $ast = $builtin.ast; }
     ;
 

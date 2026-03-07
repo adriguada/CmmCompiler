@@ -22,4 +22,11 @@ public class RecordField extends AbstractLocatable {
     public String toString() {
         return name + ":" + " " + type.getClass().getSimpleName();
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj instanceof RecordField)
+            return name.equals(((RecordField) obj).name);
+        return false;
+    }
 }

@@ -1,31 +1,30 @@
 package ast.definitions;
 
 import ast.statements.Statement;
+import ast.types.FunctionType;
 import ast.types.Type;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class FuncDefinition extends AbstractDef implements Definition {
 
-    public Type returnType;
-    public List<VarDefinition> vars;
-    public List<Statement> stmts;
-    public List<VarDefinition> params;
+    public List<VarDefinition> vars = new ArrayList<>();
+    public List<Statement> stmts = new ArrayList<>();
 
     public FuncDefinition(int line, int column, Type returnType, String name,
                           List<VarDefinition> params, List<Statement> stmts, List<VarDefinition> vars) {
-        super(line, column, name);
+        super(line, column, name, new FunctionType(returnType, params));
 
-        this.returnType = returnType;
-        this.vars = vars;
-        this.stmts = stmts;
-        this.params = params;
+        this.stmts.addAll(stmts);
+        this.vars.addAll(vars);
     }
 
     @Override
     public String toString() {
-        return returnType.getClass().getSimpleName() + " "
-                + super.name + " "
-                + "( " + params.size() + " params )";
+        return (Objects.isNull(type))? "void" : ((FunctionType) type).returnType.getClass().getSimpleName() + " "
+                + name + " "
+                + "( " + vars.size() + " vars )";
     }
 }

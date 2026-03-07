@@ -550,6 +550,7 @@ public class CmmParser extends Parser {
 	public static class TypeContext extends ParserRuleContext {
 		public Type ast;
 		public List<RecordField> fields = new ArrayList<>();
+		public RecordField rfield;
 		public TypeContext t1;
 		public TypeContext type;
 		public Token id1;
@@ -613,7 +614,13 @@ public class CmmParser extends Parser {
 					((TypeContext)_localctx).type = type(0);
 					setState(122);
 					((TypeContext)_localctx).id1 = match(ID);
-					 _localctx.fields.add(new RecordField(((TypeContext)_localctx).id1.getLine(), ((TypeContext)_localctx).id1.getCharPositionInLine()+1, ((TypeContext)_localctx).type.ast, (((TypeContext)_localctx).id1!=null?((TypeContext)_localctx).id1.getText():null))); 
+
+					                                    ((TypeContext)_localctx).rfield =  new RecordField(((TypeContext)_localctx).id1.getLine(), ((TypeContext)_localctx).id1.getCharPositionInLine()+1, ((TypeContext)_localctx).type.ast, (((TypeContext)_localctx).id1!=null?((TypeContext)_localctx).id1.getText():null));
+					                                    if (_localctx.fields.contains(_localctx.rfield))
+					                                        new ErrorType(((TypeContext)_localctx).id1.getLine(), ((TypeContext)_localctx).id1.getCharPositionInLine()+1, ("Field '" + (((TypeContext)_localctx).id1!=null?((TypeContext)_localctx).id1.getText():null) + "' has already been defined in this record"));
+					                                    else
+					                                        _localctx.fields.add(_localctx.rfield);
+					                                
 					setState(129);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
@@ -624,7 +631,13 @@ public class CmmParser extends Parser {
 						match(T__2);
 						setState(125);
 						((TypeContext)_localctx).id2 = match(ID);
-						 _localctx.fields.add(new RecordField(((TypeContext)_localctx).id2.getLine(), ((TypeContext)_localctx).id2.getCharPositionInLine()+1, ((TypeContext)_localctx).type.ast, (((TypeContext)_localctx).id2!=null?((TypeContext)_localctx).id2.getText():null))); 
+
+						                        ((TypeContext)_localctx).rfield =  new RecordField(((TypeContext)_localctx).id2.getLine(), ((TypeContext)_localctx).id2.getCharPositionInLine()+1, ((TypeContext)_localctx).type.ast, (((TypeContext)_localctx).id2!=null?((TypeContext)_localctx).id2.getText():null));
+						                        if (_localctx.fields.contains(_localctx.rfield))
+						                            new ErrorType(((TypeContext)_localctx).id2.getLine(), ((TypeContext)_localctx).id2.getCharPositionInLine()+1, ("Field '" + (((TypeContext)_localctx).id2!=null?((TypeContext)_localctx).id2.getText():null) + "' has already been defined in this record"));
+						                        else
+						                            _localctx.fields.add(_localctx.rfield);
+						                  
 						}
 						}
 						setState(131);
@@ -677,7 +690,15 @@ public class CmmParser extends Parser {
 					((TypeContext)_localctx).e1 = expression(0);
 					setState(149);
 					match(T__9);
-					 ((TypeContext)_localctx).ast =  new ArrayType(((TypeContext)_localctx).t1.ast, ((TypeContext)_localctx).e1.ast); 
+
+					                                                      if (((TypeContext)_localctx).e1.ast instanceof IntLiteral)
+					                                                          if (((IntLiteral) ((TypeContext)_localctx).e1.ast).value >= 0)
+					                                                              ((TypeContext)_localctx).ast =  ArrayType.create(((TypeContext)_localctx).t1.ast, ((TypeContext)_localctx).e1.ast);
+					                                                          else
+					                                                              new ErrorType(((TypeContext)_localctx).e1.ast.getLine(), ((TypeContext)_localctx).e1.ast.getColumn(), "The size of an array must be a positive number");
+					                                                      else
+					                                                          new ErrorType(((TypeContext)_localctx).e1.ast.getLine(), ((TypeContext)_localctx).e1.ast.getColumn(), "The size of an array must be an int");
+					                                                 
 					}
 					} 
 				}
