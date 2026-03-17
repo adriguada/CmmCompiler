@@ -3,6 +3,7 @@ package ast.definitions;
 import ast.statements.Statement;
 import ast.types.FunctionType;
 import ast.types.Type;
+import semantic.Visitor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,5 +27,10 @@ public class FuncDefinition extends AbstractDef implements Definition {
         return (Objects.isNull(type))? "void" : ((FunctionType) type).returnType.getClass().getSimpleName() + " "
                 + name + " "
                 + "( " + vars.size() + " vars )";
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

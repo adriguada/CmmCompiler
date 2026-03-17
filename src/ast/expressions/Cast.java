@@ -1,10 +1,10 @@
 package ast.expressions;
 
-import ast.AbstractLocatable;
 import ast.types.Type;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
-public class Cast extends AbstractLocatable implements Expression {
+public class Cast extends AbstractExpression {
 
     public Type castType;
     public Expression casting;
@@ -22,5 +22,10 @@ public class Cast extends AbstractLocatable implements Expression {
     @Override
     public String toString() {
         return "(" + castType + ")" + " " + casting.getClass().getSimpleName();
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

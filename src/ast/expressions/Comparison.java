@@ -1,9 +1,9 @@
 package ast.expressions;
 
-import ast.AbstractLocatable;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
-public class Comparison extends AbstractLocatable implements Expression {
+public class Comparison extends AbstractExpression {
 
     public String operator;
     public Expression left;
@@ -26,5 +26,10 @@ public class Comparison extends AbstractLocatable implements Expression {
         return left.getClass().getSimpleName() + " "
                 + operator + " "
                 + right.getClass().getSimpleName();
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

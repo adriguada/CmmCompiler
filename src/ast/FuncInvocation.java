@@ -4,6 +4,7 @@ import ast.expressions.Expression;
 
 import ast.expressions.Variable;
 import ast.statements.Statement;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ public class FuncInvocation extends AbstractLocatable implements Expression, Sta
 
     public Variable name;
     public List<Expression> params = new ArrayList<>();
+    public boolean lvalue;
 
     public FuncInvocation(int line, int column, String name, List<Expression> params) {
         super(line, column);
@@ -22,6 +24,8 @@ public class FuncInvocation extends AbstractLocatable implements Expression, Sta
 
         this.params.addAll(params);
         this.name = new Variable(line, column, name);
+
+        this.lvalue = false;
     }
 
     @Override
@@ -36,5 +40,15 @@ public class FuncInvocation extends AbstractLocatable implements Expression, Sta
         sb.append(")");
 
         return sb.toString();
+    }
+
+    @Override
+    public boolean getLvalue() {
+        return lvalue;
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

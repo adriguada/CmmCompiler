@@ -1,8 +1,9 @@
 package ast.expressions;
 
-import ast.AbstractLocatable;
 
-public class IntLiteral extends AbstractLocatable implements Expression {
+import semantic.Visitor;
+
+public class IntLiteral extends AbstractExpression {
 
     public int value;
 
@@ -15,5 +16,10 @@ public class IntLiteral extends AbstractLocatable implements Expression {
     @Override
     public String toString() {
         return String.valueOf(value);
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

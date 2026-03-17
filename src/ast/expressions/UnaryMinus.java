@@ -1,9 +1,9 @@
 package ast.expressions;
 
-import ast.AbstractLocatable;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
-public class UnaryMinus extends AbstractLocatable implements Expression {
+public class UnaryMinus extends AbstractExpression {
 
     public Expression expression;
 
@@ -18,5 +18,10 @@ public class UnaryMinus extends AbstractLocatable implements Expression {
     @Override
     public String toString() {
         return "-" + expression.getClass().getSimpleName();
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

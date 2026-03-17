@@ -1,6 +1,7 @@
 package ast.types;
 
 import ast.definitions.VarDefinition;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
 import java.util.List;
@@ -22,5 +23,10 @@ public class FunctionType implements Type {
         return "FunctionType (returnType: "
                 + returnType.getClass().getSimpleName()
                 + ", params: " + params.size() + ")";
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

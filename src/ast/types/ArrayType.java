@@ -1,6 +1,7 @@
 package ast.types;
 
 import ast.expressions.Expression;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
 public class ArrayType implements Type {
@@ -9,9 +10,6 @@ public class ArrayType implements Type {
 
     public ArrayType(Type of, Expression size) {
         ArgumentsCheck.isNotNull(of);
-
-        // TODO comprobar que size no sea negativo, lanzando ErrorType tal vez?
-        // Ademas size debe ser un IntLiteral
 
         this.size = size;
         this.of = of;
@@ -37,5 +35,10 @@ public class ArrayType implements Type {
                 + " [ "
                 + size
                 + " ]";
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

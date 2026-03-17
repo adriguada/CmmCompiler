@@ -1,6 +1,7 @@
 package ast.types;
 
 import ast.AbstractLocatable;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
 public class RecordField extends AbstractLocatable {
@@ -28,5 +29,10 @@ public class RecordField extends AbstractLocatable {
         if (obj instanceof RecordField)
             return name.equals(((RecordField) obj).name);
         return false;
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }

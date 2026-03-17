@@ -1,9 +1,9 @@
 package ast.expressions;
 
-import ast.AbstractLocatable;
+import semantic.Visitor;
 import util.ArgumentsCheck;
 
-public class Indexing extends AbstractLocatable implements Expression {
+public class Indexing extends AbstractExpression {
 
     public Expression indexing, index;
 
@@ -23,5 +23,10 @@ public class Indexing extends AbstractLocatable implements Expression {
                 + "[" + " "
                 + index.getClass().getSimpleName() + " "
                 + "]";
+    }
+
+    @Override
+    public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
+        return visitor.visit(this, param);
     }
 }
