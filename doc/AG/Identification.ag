@@ -1,0 +1,14 @@
+P:
+    (1) FuncDefinition:
+    (2) VarDefinition:
+    (3) Variable:
+    (4) RecordType:
+
+A:
+    {    variable.definition    }
+
+R:
+    (1)
+    (2)
+    (3)
+    (4)

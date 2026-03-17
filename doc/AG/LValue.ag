@@ -1,0 +1,30 @@
+P:
+    (1) Assignment:     statement -> expression1 expression2
+    (2) Read:           statement -> expression
+    (3) FieldAccess:    expression1 -> expression2 ID
+    (4) Indexing:       expression1 -> expression2 expression3
+    (5) Variable:       expression -> ID
+    ...
+    (x) rest of expressions
+
+A:
+    {   expression.lvalue    }
+
+R:
+    (1) if (!expression1.getLvalue())
+            new ErrorType(expression1.getLine(), expression1.getColumn(),
+                ("Expression " + expression1.getClass().getSimpleName() + " cannot be on the left side of assignment"));
+
+    (2) if (!expression.getLvalue())
+            new ErrorType(expression.getLine(), expression.getColumn(),
+                ("Cannot read a value and insert it into expression " + expression2.getClass().getSimpleName()));
+
+    (3) expression1.setLValue(true);
+
+    (4) expression1.setLValue(true);
+
+    (5) expression.setLValue(true);
+
+    ...
+
+    (x) expression.setLValue(false);
