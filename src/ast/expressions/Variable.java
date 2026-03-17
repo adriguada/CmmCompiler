@@ -1,11 +1,13 @@
 package ast.expressions;
 
+import ast.definitions.Definition;
 import semantic.Visitor;
 import util.ArgumentsCheck;
 
 public class Variable extends AbstractExpression {
 
     public String name;
+    public Definition definition;
 
     public Variable(int line, int column, String name) {
         super(line, column);

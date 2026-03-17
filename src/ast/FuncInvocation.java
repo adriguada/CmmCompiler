@@ -1,5 +1,6 @@
 package ast;
 
+import ast.expressions.AbstractExpression;
 import ast.expressions.Expression;
 
 import ast.expressions.Variable;
@@ -10,7 +11,8 @@ import util.ArgumentsCheck;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FuncInvocation extends AbstractLocatable implements Expression, Statement {
+public class FuncInvocation extends AbstractExpression
+        implements Expression, Statement {
 
     public Variable name;
     public List<Expression> params = new ArrayList<>();

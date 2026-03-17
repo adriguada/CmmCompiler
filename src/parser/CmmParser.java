@@ -278,7 +278,7 @@ public class CmmParser extends Parser {
 			match(T__5);
 			setState(58);
 			match(EOF);
-			 ((ProgramContext)_localctx).ast =  new Program(new FuncDefinition(((ProgramContext)_localctx).id.getLine(), ((ProgramContext)_localctx).id.getCharPositionInLine()+1, null, (((ProgramContext)_localctx).id!=null?((ProgramContext)_localctx).id.getText():null), _localctx.params, _localctx.stmts, _localctx.vars), _localctx.defs); 
+			 ((ProgramContext)_localctx).ast =  new Program(new FuncDefinition(((ProgramContext)_localctx).id.getLine(), ((ProgramContext)_localctx).id.getCharPositionInLine()+1, new VoidType(), (((ProgramContext)_localctx).id!=null?((ProgramContext)_localctx).id.getText():null), _localctx.params, _localctx.stmts, _localctx.vars), _localctx.defs); 
 			}
 		}
 		catch (RecognitionException re) {
@@ -367,7 +367,7 @@ public class CmmParser extends Parser {
 					{
 					setState(64);
 					match(T__0);
-					 ((DefinitionsContext)_localctx).returnType =  null; 
+					 ((DefinitionsContext)_localctx).returnType =  new VoidType(); 
 					}
 					break;
 				default:

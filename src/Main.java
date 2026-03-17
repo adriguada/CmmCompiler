@@ -5,6 +5,7 @@ import introspector.view.IntrospectorView;
 import parser.*;
 
 import org.antlr.v4.runtime.*;
+import semantic.IdentificationVisitor;
 import semantic.TypeCheckingVisitor;
 
 public class Main {
@@ -28,6 +29,9 @@ public class Main {
 		// Traverse the tree
 		TypeCheckingVisitor typeCheckingVisitor = new TypeCheckingVisitor();
 		ast.accept(typeCheckingVisitor, null);
+
+		IdentificationVisitor identificationVisitor = new IdentificationVisitor();
+		ast.accept(identificationVisitor, null);
 
 		if (ErrorHandler.getInstance().anyErrors())
 			ErrorHandler.getInstance().showErrors(System.err);

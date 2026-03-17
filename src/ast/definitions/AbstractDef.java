@@ -7,6 +7,7 @@ public abstract class AbstractDef extends AbstractLocatable implements Definitio
 
     public String name;
     public Type type;
+    int scope;
 
     public AbstractDef(int line, int column, String name, Type type) {
         super(line, column);
@@ -23,5 +24,15 @@ public abstract class AbstractDef extends AbstractLocatable implements Definitio
     @Override
     public Type getType() {
         return type;
+    }
+
+    @Override
+    public int getScope() {
+        return scope;
+    }
+
+    @Override
+    public void setScope(int scope) {
+        this.scope = scope;
     }
 }

@@ -18,7 +18,7 @@ program returns [Program ast]
          'void' id=MAIN '(' (bi1=builtin id1=ID { $params.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $bi1.ast, $id1.text)); }
          (',' bi2=builtin id2=ID { $params.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $bi2.ast, $id2.text)); } )*)? ')'
          '{'(vd=varDefinitions { $vars.addAll($vd.ast); } | st=statements { $stmts.addAll($st.ast); } )* '}' EOF
-         { $ast = new Program(new FuncDefinition($id.getLine(), $id.getCharPositionInLine()+1, null, $id.text, $params, $stmts, $vars), $defs); }
+         { $ast = new Program(new FuncDefinition($id.getLine(), $id.getCharPositionInLine()+1, new VoidType(), $id.text, $params, $stmts, $vars), $defs); }
        ;
 
 definitions returns [List<Definition> ast = new ArrayList<>()]
@@ -27,7 +27,7 @@ definitions returns [List<Definition> ast = new ArrayList<>()]
                    List<VarDefinition> vars = new ArrayList<>(),
                    Type returnType]:
 
-            (type { $returnType = $type.ast; } | 'void' { $returnType = null; } )
+            (type { $returnType = $type.ast; } | 'void' { $returnType = new VoidType(); } )
             id=ID '(' (bi1=builtin id1=ID { $params.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $bi1.ast, $id1.text)); }
             (',' bi2=builtin id2=ID { $params.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $bi2.ast, $id2.text)); } )*)? ')'
             '{'(vd=varDefinitions { $vars.addAll($vd.ast); } | st=statements { $stmts.addAll($st.ast); } )* '}'

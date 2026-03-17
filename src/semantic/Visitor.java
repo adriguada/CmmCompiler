@@ -45,9 +45,10 @@ public interface Visitor<TP, TR> {
     TR visit(ArrayType ast, TP param);
     TR visit(CharType ast, TP param);
     TR visit(DoubleType ast, TP param);
+    TR visit(ErrorType ast, TP param);
     TR visit(FunctionType ast, TP param);
     TR visit(IntType ast, TP param);
     TR visit(RecordType ast, TP param);
     TR visit(RecordField ast, TP param);
-
+    TR visit(VoidType ast, TP param);
 }

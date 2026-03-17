@@ -9,6 +9,10 @@ public class VarDefinition extends AbstractDef implements Definition {
         super(line, column, name, type);
     }
 
+    public VarDefinition(int line, int column, String name, Type type) {
+        super(line, column, name, type);
+    }
+
     @Override
     public String toString() {
         return type.getClass().getSimpleName() + " " + name;
