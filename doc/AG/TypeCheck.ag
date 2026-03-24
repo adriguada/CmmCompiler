@@ -1,0 +1,58 @@
+P:
+    // Expressions
+    (1) Arithmetic:         expression1 -> expression2 expression3
+    (2) Cast:               expression1 -> type expression2
+    (3) Comparison:         expression1 -> expression2 expression3
+    (4) FieldAccess:        expression1 -> expression2 ID
+    (5) Indexing:           expression1 -> expression2 expression3
+    (6) Logical:            expression1 -> expression2 expression3
+    (7) Negation:           expression1 -> expression2
+    (8) UnaryMinus:         expression1 -> expression2
+    (9) Variable:           expression1 -> ID
+    (10) FuncInvocation:    expression1 -> expression2 expression3*
+    (11) IntLiteral:        expression -> DIGIT
+    (12) CharLiteral:       expression -> LETTER
+    (13) DoubleLiteral:     expression -> REAL
+
+    // Statements
+    (14) Assignment:        statement -> expression1 expression2
+    (15) FuncInvocation:    statement -> expression1 expression2*
+    (16) IfElse:            statement -> expression statement1* statement2*
+    (17) Read:              statement -> expression
+    (18) Return:            statement -> expression
+    (19) While:             statement -> expression statement*
+    (20) Write:             statement -> expression
+
+    // Definitions
+    (21) FuncDefinition:    definition -> type ID statement*
+
+A:
+    {    expression.type    }
+
+R:
+    // Expressions
+    (1) expression1.type = expression2.type.arithmetic(expression3.type);
+    (2) expression1.type = expression2.type.castsTo(type);
+    (3) expression1.type = expression2.type.comparison(expression3.type);
+    (4) expression1.type = expression2.type.dot(ID);
+    (5) expression1.type = expression2.type.squareBrackets(expression3.type);
+    (6) expression1.type = expression2.type.logical(expression3.type);
+    (7) expression1.type = expression2.type.negation();
+    (8) expression1.type = expression2.type.minus();
+    (9) expression.type = st.find(ID).type;
+    (10) expression1.type = expression2.type.parenthesis(expression3*.stream().map(exp -> exp.type).toList());
+    (11) expression.type = IntType.getInstance();
+    (12) expression.type = CharType.getInstance();
+    (13) expression.type = DoubleType.getInstance();
+
+    // Statements
+    (14) expression2.type.assignableTo(expression1.type);
+    (15) expression1.type.parenthesis(expression2*.stream().map(exp -> exp.type).toList());
+    (16) expressions.type.mustBeCondition();
+    (17) expression.type.readable();
+    (18) expression.type.returns(statement.returnType);
+    (19) expression.type.mustBeCondition();
+    (20) expressions.type.writeable();
+
+    // Definitions
+    (21) statement*.forEach(stmt -> stmt.returnType = type.returnType);

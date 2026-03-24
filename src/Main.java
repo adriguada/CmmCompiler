@@ -27,11 +27,11 @@ public class Main {
 		Program ast = parser.program().ast;
 
 		// Traverse the tree
-		TypeCheckingVisitor typeCheckingVisitor = new TypeCheckingVisitor();
-		ast.accept(typeCheckingVisitor, null);
-
 		IdentificationVisitor identificationVisitor = new IdentificationVisitor();
 		ast.accept(identificationVisitor, null);
+
+		TypeCheckingVisitor typeCheckingVisitor = new TypeCheckingVisitor();
+		ast.accept(typeCheckingVisitor, null);
 
 		if (ErrorHandler.getInstance().anyErrors())
 			ErrorHandler.getInstance().showErrors(System.err);
