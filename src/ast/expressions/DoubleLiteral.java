@@ -14,7 +14,7 @@ public class DoubleLiteral extends AbstractExpression {
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        return "" + value;
     }
 
     @Override

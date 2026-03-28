@@ -16,7 +16,6 @@ public class FuncInvocation extends AbstractExpression
 
     public Variable name;
     public List<Expression> params = new ArrayList<>();
-    public boolean lvalue;
 
     public FuncInvocation(int line, int column, String name, List<Expression> params) {
         super(line, column);
@@ -26,8 +25,6 @@ public class FuncInvocation extends AbstractExpression
 
         this.params.addAll(params);
         this.name = new Variable(line, column, name);
-
-        this.lvalue = false;
     }
 
     @Override
@@ -42,11 +39,6 @@ public class FuncInvocation extends AbstractExpression
         sb.append(")");
 
         return sb.toString();
-    }
-
-    @Override
-    public boolean getLvalue() {
-        return lvalue;
     }
 
     @Override

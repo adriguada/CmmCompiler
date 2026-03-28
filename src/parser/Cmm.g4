@@ -72,9 +72,9 @@ type returns [Type ast]
     ;
 
 builtin returns [Type ast]:
-         'char'    { $ast = new CharType(); }
-       | 'int'    { $ast = new IntType(); }
-       | 'double'    { $ast = new DoubleType(); }
+         'char'    { $ast = CharType.getInstance(); }
+       | 'int'    { $ast = IntType.getInstance(); }
+       | 'double'    { $ast = DoubleType.getInstance(); }
        ;
 
 statements returns [List<Statement> ast = new ArrayList<>()]:

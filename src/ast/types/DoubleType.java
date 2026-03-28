@@ -2,11 +2,25 @@ package ast.types;
 
 import semantic.Visitor;
 
-public class DoubleType implements Type {
+public class DoubleType extends AbstractType {
+
+    private static DoubleType instance;
+
+    public static DoubleType getInstance() {
+        if (instance == null) {
+            instance = new DoubleType();
+        }
+        return instance;
+    }
 
     @Override
     public String toString() {
         return "DoubleType";
+    }
+
+    @Override
+    public boolean isBuiltIn() {
+        return true;
     }
 
     @Override

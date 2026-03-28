@@ -2,11 +2,25 @@ package ast.types;
 
 import semantic.Visitor;
 
-public class IntType implements Type {
+public class IntType extends AbstractType {
+
+    private static IntType instance;
+
+    public static IntType getInstance() {
+        if (instance == null) {
+            instance = new IntType();
+        }
+        return instance;
+    }
 
     @Override
     public String toString() {
         return "IntType";
+    }
+
+    @Override
+    public boolean isBuiltIn() {
+        return true;
     }
 
     @Override

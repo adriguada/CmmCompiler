@@ -15,7 +15,7 @@ public class IntLiteral extends AbstractExpression {
 
     @Override
     public String toString() {
-        return String.valueOf(value);
+        return "" + value;
     }
 
     @Override

@@ -740,7 +740,7 @@ public class CmmParser extends Parser {
 				{
 				setState(157);
 				match(T__10);
-				 ((BuiltinContext)_localctx).ast =  new CharType(); 
+				 ((BuiltinContext)_localctx).ast =  CharType.getInstance(); 
 				}
 				break;
 			case T__11:
@@ -748,7 +748,7 @@ public class CmmParser extends Parser {
 				{
 				setState(159);
 				match(T__11);
-				 ((BuiltinContext)_localctx).ast =  new IntType(); 
+				 ((BuiltinContext)_localctx).ast =  IntType.getInstance(); 
 				}
 				break;
 			case T__12:
@@ -756,7 +756,7 @@ public class CmmParser extends Parser {
 				{
 				setState(161);
 				match(T__12);
-				 ((BuiltinContext)_localctx).ast =  new DoubleType(); 
+				 ((BuiltinContext)_localctx).ast =  DoubleType.getInstance(); 
 				}
 				break;
 			default:

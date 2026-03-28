@@ -1,14 +1,31 @@
 P:
-    (1) FuncDefinition:
-    (2) VarDefinition:
-    (3) Variable:
-    (4) RecordType:
+    (1) FuncDefinition:     definition1 -> type ID definition2* definition3* statement*
+    (2) VarDefinition:      definition -> type ID
+    (3) Variable:           expression -> ID
+    (4) RecordType:         type -> definition*
 
 A:
-    {    variable.definition    }
+    {    expression.definition    }
 
 R:
-    (1)
-    (2)
-    (3)
-    (4)
+    (1) if (st.findInCurrentScope(ID) != null) {
+            new ErrorType("Variable " + ID + " is already defined in this scope");
+        } else {
+            st.insert(definition1);
+            st.set();
+            ...
+            st.reset();
+        }
+
+    (2) if (st.findInCurrentScope(ID) != null)
+            new ErrorType("Variable " + ID + " is already defined in this scope");
+        else
+            st.insert(definition);
+
+    (3) expression.definition = st.find(ID);
+        if (expressions.definition == null)
+            new ErrorType("Variable " + ID + " has not been defined");
+
+    (4) st.set();
+        ...
+        st.reset();

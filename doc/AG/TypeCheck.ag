@@ -31,7 +31,7 @@ A:
 
 R:
     // Expressions
-    (1) expression1.type = expression2.type.arithmetic(expression3.type);
+    (1) expression1.type = expression2.type.arithmetic(expression3.type, expression1.operator);
     (2) expression1.type = expression2.type.castsTo(type);
     (3) expression1.type = expression2.type.comparison(expression3.type);
     (4) expression1.type = expression2.type.dot(ID);
@@ -39,14 +39,14 @@ R:
     (6) expression1.type = expression2.type.logical(expression3.type);
     (7) expression1.type = expression2.type.negation();
     (8) expression1.type = expression2.type.minus();
-    (9) expression.type = st.find(ID).type;
+    (9) expression.type = expression.definition.getType();
     (10) expression1.type = expression2.type.parenthesis(expression3*.stream().map(exp -> exp.type).toList());
     (11) expression.type = IntType.getInstance();
     (12) expression.type = CharType.getInstance();
     (13) expression.type = DoubleType.getInstance();
 
-    // Statements
-    (14) expression2.type.assignableTo(expression1.type);
+    // Statements ?? igual los nombres estan mal y no debo seguir el formato expression.type
+    (14) expression2.type.assignableTo(expression1);
     (15) expression1.type.parenthesis(expression2*.stream().map(exp -> exp.type).toList());
     (16) expressions.type.mustBeCondition();
     (17) expression.type.readable();
@@ -55,4 +55,4 @@ R:
     (20) expressions.type.writeable();
 
     // Definitions
-    (21) statement*.forEach(stmt -> stmt.returnType = type.returnType);
+    (21) arg = type.returnType;
