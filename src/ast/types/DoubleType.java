@@ -1,5 +1,6 @@
 package ast.types;
 
+import ast.expressions.*;
 import semantic.Visitor;
 
 public class DoubleType extends AbstractType {
@@ -21,6 +22,60 @@ public class DoubleType extends AbstractType {
     @Override
     public boolean isBuiltIn() {
         return true;
+    }
+
+    @Override
+    public Type arithmetic(Type type, Arithmetic ast) {
+        if (type instanceof ErrorType)
+            return type;
+
+        if (ast.operator.equals("%"))
+            return new ErrorType(ast.getLine(), ast.getColumn(),
+                    "Not supported % operation for type " + this);
+
+        if (type.equals(IntType.getInstance())
+                || type.equals(DoubleType.getInstance())
+                || type.equals(CharType.getInstance()))
+            return DoubleType.getInstance();
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Not supported " + ast.operator + " operation for types " + this + " and " + type);
+    }
+
+    @Override
+    public Type castsTo(Type type, Cast ast) {
+        if (type instanceof ErrorType)
+            return type;
+
+        if (!promotesTo(type))
+            return new ErrorType(ast.getLine(), ast.getColumn(),
+                    "Not supported cast operation from " + this + " to " + type);
+
+        return type;
+    }
+
+    @Override
+    public Type comparison(Type type, Comparison ast) {
+        if (type instanceof ErrorType)
+            return type;
+
+        if (type.equals(IntType.getInstance())
+                || type.equals(CharType.getInstance())
+                || type.equals(DoubleType.getInstance()))
+            return IntType.getInstance();
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Not supported " + ast.operator + " operation for type " + type);
+    }
+
+    @Override
+    public Type minus(UnaryMinus ast) {
+        return DoubleType.getInstance();
+    }
+
+    @Override
+    public boolean promotesTo(Type type) {
+        return type.equals(DoubleType.getInstance());
     }
 
     @Override

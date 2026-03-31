@@ -61,6 +61,9 @@ public class IntType extends AbstractType {
 
     @Override
     public Type comparison(Type type, Comparison ast) {
+        if (type instanceof ErrorType)
+            return type;
+
         if (type.equals(IntType.getInstance())
                 || type.equals(CharType.getInstance())
                 || type.equals(DoubleType.getInstance()))
