@@ -15,31 +15,23 @@ public class DoubleType extends AbstractType {
     }
 
     @Override
-    public String toString() {
-        return "DoubleType";
-    }
-
-    @Override
-    public boolean isBuiltIn() {
-        return true;
-    }
-
-    @Override
     public Type arithmetic(Type type, Arithmetic ast) {
         if (type instanceof ErrorType)
             return type;
 
+        // %
         if (ast.operator.equals("%"))
             return new ErrorType(ast.getLine(), ast.getColumn(),
                     "Not supported % operation for type " + this);
 
+        // +, -, *, /
         if (type.equals(IntType.getInstance())
                 || type.equals(DoubleType.getInstance())
                 || type.equals(CharType.getInstance()))
             return DoubleType.getInstance();
 
         return new ErrorType(ast.getLine(), ast.getColumn(),
-                "Not supported " + ast.operator + " operation for types " + this + " and " + type);
+                "Not supported " + ast.operator + " operation for type " + type);
     }
 
     @Override
@@ -79,7 +71,17 @@ public class DoubleType extends AbstractType {
     }
 
     @Override
+    public boolean isBuiltIn() {
+        return true;
+    }
+
+    @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
+    }
+
+    @Override
+    public String toString() {
+        return "DoubleType";
     }
 }

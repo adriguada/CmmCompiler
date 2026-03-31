@@ -15,36 +15,29 @@ public class IntType extends AbstractType {
     }
 
     @Override
-    public String toString() {
-        return "IntType";
-    }
-
-    @Override
-    public boolean isBuiltIn() {
-        return true;
-    }
-
-    @Override
     public Type arithmetic(Type type, Arithmetic ast) {
         if (type instanceof ErrorType)
             return type;
 
+        // %
         if (ast.operator.equals("%")) {
-            if (type.equals(CharType.getInstance())
-                    || type.equals(IntType.getInstance()))
+            if (type.equals(CharType.getInstance()) ||
+                    type.equals(IntType.getInstance()))
                 return IntType.getInstance();
-            return new ErrorType(ast.getLine(), ast.getColumn(),
+            return new ErrorType(ast.getLine(),
+                    ast.getColumn(),
                     "Not supported % operation for type " + type);
-        } else {
-            if (type.equals(DoubleType.getInstance()))
-                return DoubleType.getInstance();
-            if (type.equals(IntType.getInstance())
-                    || type.equals(CharType.getInstance()))
-                return IntType.getInstance();
-
-            return new ErrorType(ast.getLine(), ast.getColumn(),
-                    "Not supported " + ast.operator + " operation for type " + type);
         }
+
+        // +, -, *, /
+        if (type.equals(DoubleType.getInstance()))
+            return DoubleType.getInstance();
+        if (type.equals(IntType.getInstance())
+                || type.equals(CharType.getInstance()))
+            return IntType.getInstance();
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Not supported " + ast.operator + " operation for type " + type);
     }
 
     @Override
@@ -97,12 +90,22 @@ public class IntType extends AbstractType {
 
     @Override
     public boolean promotesTo(Type type) {
-        return type.equals(DoubleType.getInstance()) ||
-                type.equals(IntType.getInstance());
+        return type.equals(IntType.getInstance()) ||
+                type.equals(DoubleType.getInstance());
+    }
+
+    @Override
+    public boolean isBuiltIn() {
+        return true;
     }
 
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
+    }
+
+    @Override
+    public String toString() {
+        return "IntType";
     }
 }

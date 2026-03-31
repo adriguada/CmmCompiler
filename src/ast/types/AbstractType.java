@@ -21,8 +21,8 @@ public abstract class AbstractType implements Type {
         if (type instanceof ErrorType) return type;
 
         return new ErrorType(ast.getLine(), ast.getColumn(),
-                "Not supported cast operation for types "
-                        + this + " and " + type);
+                "Not supported cast operation from "
+                        + this + " to " + type);
     }
 
     @Override
