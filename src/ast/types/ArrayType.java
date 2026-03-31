@@ -1,6 +1,7 @@
 package ast.types;
 
 import ast.expressions.Expression;
+import ast.expressions.Indexing;
 import semantic.Visitor;
 import util.ArgumentsCheck;
 
@@ -30,15 +31,27 @@ public class ArrayType extends AbstractType {
     }
 
     @Override
-    public String toString() {
-        return of.getClass().getSimpleName()
-                + " [ "
-                + size
-                + " ]";
+    public Type squareBrackets(Type type, Indexing ast) {
+        if (type instanceof ErrorType)
+            return type;
+
+        if (type.promotesTo(IntType.getInstance()))
+            return of;
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Not supported indexing operation for types " + this + " and " + type);
     }
 
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
+    }
+
+    @Override
+    public String toString() {
+        return of.getClass().getSimpleName()
+                + " [ "
+                + size
+                + " ]";
     }
 }

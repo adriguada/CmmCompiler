@@ -46,7 +46,7 @@ public abstract class AbstractType implements Type {
         if (type instanceof ErrorType) return type;
 
         return new ErrorType(ast.getLine(), ast.getColumn(),
-                "Not supported squareBrackets operation for types "
+                "Not supported indexing operation for types "
                         + this + " and " + type);
     }
 

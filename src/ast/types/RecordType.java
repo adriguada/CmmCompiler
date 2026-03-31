@@ -1,9 +1,11 @@
 package ast.types;
 
+import ast.expressions.FieldAccess;
 import semantic.Visitor;
 import util.ArgumentsCheck;
 
 import java.util.List;
+import java.util.Optional;
 
 public class RecordType extends AbstractType {
 
@@ -16,12 +18,25 @@ public class RecordType extends AbstractType {
     }
 
     @Override
-    public String toString() {
-        return "RecordType ( " + fields.size() + " fields )";
+    public Type dot(String field, FieldAccess ast) {
+        Optional<RecordField> result = fields.stream()
+                .filter(f -> f.name.equals(field))
+                .findFirst();
+
+        if (result.isPresent())
+            return result.get().type;
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Record field " + field + " not defined");
     }
 
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
+    }
+
+    @Override
+    public String toString() {
+        return "RecordType ( " + fields.size() + " fields )";
     }
 }
