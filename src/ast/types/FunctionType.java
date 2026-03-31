@@ -6,7 +6,7 @@ import util.ArgumentsCheck;
 
 import java.util.List;
 
-public class FunctionType implements Type {
+public class FunctionType extends AbstractType {
 
     public Type returnType;
     public List<VarDefinition> params;

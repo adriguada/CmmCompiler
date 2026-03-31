@@ -24,6 +24,6 @@ public interface Type extends ASTNode {
     void writeable();
     void returns(Type type);
 
-    Type promotesTo(Type type);
+    boolean promotesTo(Type type);
     boolean isBuiltIn();
 }

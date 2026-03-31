@@ -7,23 +7,23 @@ import ast.statements.Assignment;
 import ast.statements.Read;
 import ast.types.*;
 
-public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
+public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
 
     // Definitions
     @Override
-    public Void visit(FuncDefinition funcDef, FunctionType arg) {
+    public Void visit(FuncDefinition funcDef, Type arg) {
 
         funcDef.type.accept(this, arg);
         funcDef.vars.forEach(var -> var.accept(this, arg));
         funcDef.stmts.forEach(stmt ->
-                stmt.accept(this, (FunctionType) funcDef.type)); // Inherited attribute
+                stmt.accept(this, ((FunctionType) funcDef.type).returnType)); // Inherited attribute
 
         return null;
     }
 
     // Expressions -------------------------------------------------------------
     @Override
-    public Void visit(Arithmetic exp, FunctionType arg) {
+    public Void visit(Arithmetic exp, Type arg) {
         exp.left.accept(this, arg);
         exp.right.accept(this, arg);
 
@@ -33,9 +33,9 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Cast exp, FunctionType ast) {
-        exp.casting.accept(this, ast);
-        exp.castType.accept(this, ast);
+    public Void visit(Cast exp, Type arg) {
+        exp.casting.accept(this, arg);
+        exp.castType.accept(this, arg);
 
         exp.type = exp.casting.getType().castsTo(exp.castType, exp);
 
@@ -43,7 +43,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Comparison exp, FunctionType arg) {
+    public Void visit(Comparison exp, Type arg) {
         exp.left.accept(this, arg);
         exp.right.accept(this, arg);
 
@@ -53,8 +53,8 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(FieldAccess exp, FunctionType param) {
-        exp.accessing.accept(this, null);
+    public Void visit(FieldAccess exp, Type arg) {
+        exp.accessing.accept(this, arg);
 
         exp.setLvalue(true);
         exp.type = exp.accessing.getType().dot(exp.field, exp);
@@ -63,9 +63,9 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Indexing exp, FunctionType param) {
-        exp.indexing.accept(this, null);
-        exp.index.accept(this, null);
+    public Void visit(Indexing exp, Type arg) {
+        exp.indexing.accept(this, arg);
+        exp.index.accept(this, arg);
 
         exp.setLvalue(true);
         exp.type = exp.indexing.getType().squareBrackets(exp.index.getType(), exp);
@@ -74,7 +74,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Logical exp, FunctionType arg) {
+    public Void visit(Logical exp, Type arg) {
         exp.left.accept(this, arg);
         exp.right.accept(this, arg);
 
@@ -84,7 +84,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Negation exp, FunctionType arg) {
+    public Void visit(Negation exp, Type arg) {
         exp.expression.accept(this, arg);
 
         exp.type = exp.expression.getType().negation(exp);
@@ -93,7 +93,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(UnaryMinus exp, FunctionType arg) {
+    public Void visit(UnaryMinus exp, Type arg) {
         exp.expression.accept(this, arg);
 
         exp.type = exp.expression.getType().minus(exp);
@@ -102,7 +102,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Variable exp, FunctionType param) {
+    public Void visit(Variable exp, Type arg) {
         exp.setLvalue(true);
         exp.type = exp.definition.getType();
 
@@ -110,7 +110,7 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(FuncInvocation exp, FunctionType arg) {
+    public Void visit(FuncInvocation exp, Type arg) {
         exp.name.accept(this, arg);
         exp.params.forEach(param -> param.accept(this, arg));
 
@@ -120,21 +120,21 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(IntLiteral exp, FunctionType arg) {
+    public Void visit(IntLiteral exp, Type arg) {
         exp.type = IntType.getInstance();
 
         return null;
     }
 
     @Override
-    public Void visit(CharLiteral exp, FunctionType arg) {
+    public Void visit(CharLiteral exp, Type arg) {
         exp.type = CharType.getInstance();
 
         return null;
     }
 
     @Override
-    public Void visit(DoubleLiteral exp, FunctionType arg) {
+    public Void visit(DoubleLiteral exp, Type arg) {
         exp.type = DoubleType.getInstance();
 
         return null;
@@ -142,9 +142,9 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
 
     // Statements --------------------------------------------------------------
     @Override
-    public Void visit(Assignment assignment, FunctionType param) {
-        assignment.left.accept(this, null);
-        assignment.right.accept(this, null);
+    public Void visit(Assignment assignment, Type arg) {
+        assignment.left.accept(this, arg);
+        assignment.right.accept(this, arg);
 
         if (!assignment.left.getLvalue()) {
             new ErrorType(assignment.left.getLine(), assignment.left.getColumn(),
@@ -157,8 +157,8 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
     }
 
     @Override
-    public Void visit(Read read, FunctionType param) {
-        read.expression.accept(this, null);
+    public Void visit(Read read, Type arg) {
+        read.expression.accept(this, arg);
 
         if (!read.expression.getLvalue()) {
             new ErrorType(read.expression.getLine(), read.expression.getColumn(),
@@ -168,7 +168,5 @@ public class TypeCheckingVisitor extends AbstractVisitor<FunctionType, Void> {
 
         return null;
     }
-
-    // Types -------------------------------------------------------------------
 
 }

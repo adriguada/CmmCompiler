@@ -4,7 +4,7 @@ import ast.expressions.Expression;
 import semantic.Visitor;
 import util.ArgumentsCheck;
 
-public class ArrayType implements Type {
+public class ArrayType extends AbstractType {
     public Expression size;
     public Type of;
 

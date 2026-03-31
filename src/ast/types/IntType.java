@@ -1,5 +1,6 @@
 package ast.types;
 
+import ast.expressions.*;
 import semantic.Visitor;
 
 public class IntType extends AbstractType {
@@ -21,6 +22,80 @@ public class IntType extends AbstractType {
     @Override
     public boolean isBuiltIn() {
         return true;
+    }
+
+    @Override
+    public Type arithmetic(Type type, Arithmetic ast) {
+        if (type instanceof ErrorType)
+            return type;
+
+        if (ast.operator.equals("%")) {
+            if (type.equals(CharType.getInstance())
+                    || type.equals(IntType.getInstance()))
+                return IntType.getInstance();
+            return new ErrorType(ast.getLine(), ast.getColumn(),
+                    "Not supported % operation for type " + type);
+        } else {
+            if (type.equals(DoubleType.getInstance()))
+                return DoubleType.getInstance();
+            if (type.equals(IntType.getInstance())
+                    || type.equals(CharType.getInstance()))
+                return IntType.getInstance();
+
+            return new ErrorType(ast.getLine(), ast.getColumn(),
+                    "Not supported " + ast.operator + " operation for type " + type);
+        }
+    }
+
+    @Override
+    public Type castsTo(Type type, Cast ast) {
+        if (type instanceof ErrorType) // this If can be deleted but it's more explicit this way
+            return type;
+
+        if (!promotesTo(type))
+            return new ErrorType(ast.getLine(), ast.getColumn(),
+                    "Not supported cast operation from " + this + " to " + type);
+
+        return type;
+    }
+
+    @Override
+    public Type comparison(Type type, Comparison ast) {
+        if (type.equals(IntType.getInstance())
+                || type.equals(CharType.getInstance())
+                || type.equals(DoubleType.getInstance()))
+            return IntType.getInstance();
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Not supported " + ast.operator + " operation for type " + type);
+    }
+
+    @Override
+    public Type logical(Type type, Logical ast) {
+        if (type instanceof ErrorType)
+            return type;
+
+        if (type.promotesTo(IntType.getInstance()))
+            return IntType.getInstance();
+
+        return new ErrorType(ast.getLine(), ast.getColumn(),
+                "Not supported " + ast.operator + " operation for type " + type);
+    }
+
+    @Override
+    public Type minus(UnaryMinus ast) {
+        return IntType.getInstance();
+    }
+
+    @Override
+    public Type negation(Negation ast) {
+        return IntType.getInstance();
+    }
+
+    @Override
+    public boolean promotesTo(Type type) {
+        return type.equals(DoubleType.getInstance()) ||
+                type.equals(IntType.getInstance());
     }
 
     @Override

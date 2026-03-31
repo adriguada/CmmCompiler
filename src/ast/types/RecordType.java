@@ -5,7 +5,7 @@ import util.ArgumentsCheck;
 
 import java.util.List;
 
-public class RecordType implements Type {
+public class RecordType extends AbstractType {
 
     public List<RecordField> fields;
 

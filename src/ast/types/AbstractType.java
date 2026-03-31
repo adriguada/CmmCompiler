@@ -109,11 +109,8 @@ public abstract class AbstractType implements Type {
     }
 
     @Override
-    public Type promotesTo(Type type) {
-        if (type instanceof ErrorType) return type;
-
-        return new ErrorType(0, 0,
-                "Cannot convert " + this + " to " + type);
+    public boolean promotesTo(Type type) {
+        return false;
     }
 
     @Override

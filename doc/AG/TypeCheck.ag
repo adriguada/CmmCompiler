@@ -24,10 +24,10 @@ P:
     (20) Write:             statement -> expression
 
     // Definitions
-    (21) FuncDefinition:    definition -> type ID statement*
+    (21) FuncDefinition:    definition1 -> type ID definition2* statement*
 
 A:
-    {    expression.type    }
+    {    expression.type, statement.returnType    }
 
 R:
     // Expressions
@@ -50,9 +50,9 @@ R:
     (15) expression1.type.parenthesis(expression2*.stream().map(exp -> exp.type).toList());
     (16) expressions.type.mustBeCondition();
     (17) expression.type.readable();
-    (18) expression.type.returns(statement.returnType);
+    (18) expression.type.returns(arg.returnType);
     (19) expression.type.mustBeCondition();
     (20) expressions.type.writeable();
 
     // Definitions
-    (21) arg = type.returnType;
+    (21) statement*.forEach(stmt -> stmt.returnType = type);
