@@ -45,13 +45,16 @@ R:
     (12) expression.type = CharType.getInstance();
     (13) expression.type = DoubleType.getInstance();
 
-    // Statements ?? igual los nombres estan mal y no debo seguir el formato expression.type
-    (14) expression2.type.assignableTo(expression1);
+    // Statements
+    (14) expression2.type.assignableTo(expression1.type);
     (15) expression1.type.parenthesis(expression2*.stream().map(exp -> exp.type).toList());
     (16) expressions.type.mustBeCondition();
+         statement1*.forEach(stmt -> stmt.returnType = statement.returnType);
+         statement2*.forEach(stmt -> stmt.returnType = statement.returnType);
     (17) expression.type.readable();
-    (18) expression.type.returns(arg.returnType);
+    (18) expression.type.returns(statement.returnType);
     (19) expression.type.mustBeCondition();
+         statement*.forEach(stmt -> stmt.returnType = statement.returnType);
     (20) expressions.type.writeable();
 
     // Definitions

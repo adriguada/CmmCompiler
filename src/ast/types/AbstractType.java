@@ -2,6 +2,7 @@ package ast.types;
 
 import ast.FuncInvocation;
 import ast.expressions.*;
+import ast.statements.Statement;
 
 import java.util.List;
 
@@ -81,31 +82,42 @@ public abstract class AbstractType implements Type {
     }
 
     @Override
-    public void assignableTo(Expression exp) {
-        this.promotesTo(exp.getType());
-        if (!exp.getLvalue())
-            new ErrorType(exp.getLine(), exp.getColumn(),
-                    "Left hand side cannot be assigned");
+    public void assignableTo(Type type, Statement statement) {
+        if (!isBuiltIn())
+            new ErrorType(statement.getLine(), statement.getColumn(),
+                    "Right hand expression must be a built-in type, "
+                            + "but is " + this);
+
+        if (!type.promotesTo(this))
+            new ErrorType(statement.getLine(), statement.getColumn(),
+                    "Right hand expression must be a subtype of "
+                            + type + ", but is " + this);
     }
 
     @Override
-    public void mustBeCondition() {
-        this.promotesTo(IntType.getInstance());
+    public void mustBeCondition(Expression expression) {
+        if (!promotesTo(IntType.getInstance()))
+            new ErrorType(expression.getLine(), expression.getColumn(),
+                    "Condition must be a subtype of IntType, but is " + this);
     }
 
     @Override
-    public void readable() {
-
+    public void readable(Expression expression) {
+        if (!isBuiltIn())
+            new ErrorType(expression.getLine(), expression.getColumn(),
+                    "Only built-in types can be read, not " + this);
     }
 
     @Override
-    public void writeable() {
-
+    public void writeable(Expression expression) {
+        readable(expression);
     }
 
     @Override
-    public void returns(Type type) {
-
+    public void returns(Type type, Expression expression) {
+        if (!promotesTo(type))
+            new ErrorType(expression.getLine(), expression.getColumn(),
+                    "Returned type must be " + type + ", but is " + this);
     }
 
     @Override
