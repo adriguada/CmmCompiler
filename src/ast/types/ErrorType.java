@@ -1,6 +1,8 @@
 package ast.types;
 
 import ast.Locatable;
+import ast.expressions.Expression;
+import ast.statements.Statement;
 import errorhandler.ErrorHandler;
 import semantic.Visitor;
 import util.ArgumentsCheck;
@@ -19,6 +21,22 @@ public class ErrorType extends AbstractType implements Locatable {
 
         ErrorHandler.getInstance().addError(this);
     }
+
+    @Override
+    public void assignableTo(Type type, Statement statement) {}
+
+    @Override
+    public void readable(Expression expression) {}
+
+    @Override
+    public void writeable(Expression expression) {}
+
+    @Override
+    public void mustBeCondition(Expression expression) {}
+
+    @Override
+    public void returns(Type type, Expression expression) {}
+
 
     @Override
     public String toString() {

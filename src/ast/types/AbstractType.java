@@ -83,6 +83,8 @@ public abstract class AbstractType implements Type {
 
     @Override
     public void assignableTo(Type type, Statement statement) {
+        if (type instanceof ErrorType) return;
+
         if (!isBuiltIn())
             new ErrorType(statement.getLine(), statement.getColumn(),
                     "Right hand expression must be a built-in type, "
@@ -115,6 +117,8 @@ public abstract class AbstractType implements Type {
 
     @Override
     public void returns(Type type, Expression expression) {
+        if (type instanceof ErrorType) return;
+
         if (!promotesTo(type))
             new ErrorType(expression.getLine(), expression.getColumn(),
                     "Returned type must be " + type + ", but is " + this);
