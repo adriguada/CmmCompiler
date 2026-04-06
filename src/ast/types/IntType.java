@@ -41,18 +41,6 @@ public class IntType extends AbstractType {
     }
 
     @Override
-    public Type castsTo(Type type, Cast ast) {
-        if (type instanceof ErrorType) // this If can be deleted but it's more explicit this way
-            return type;
-
-        if (!promotesTo(type))
-            return new ErrorType(ast.getLine(), ast.getColumn(),
-                    "Not supported cast operation from " + this + " to " + type);
-
-        return type;
-    }
-
-    @Override
     public Type comparison(Type type, Comparison ast) {
         if (type instanceof ErrorType)
             return type;
