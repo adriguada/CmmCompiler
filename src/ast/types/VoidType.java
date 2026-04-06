@@ -12,6 +12,11 @@ public class VoidType extends AbstractType {
     }
 
     @Override
+    public boolean promotesTo(Type type) {
+        return type instanceof VoidType;
+    }
+
+    @Override
     public String toString() {
         return "void";
     }

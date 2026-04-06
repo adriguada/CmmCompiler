@@ -90,7 +90,7 @@ public abstract class AbstractType implements Type {
                     "Right hand expression must be a built-in type, "
                             + "but is " + this);
 
-        if (!promotesTo(type))
+        else if (!promotesTo(type))
             new ErrorType(statement.getLine(), statement.getColumn(),
                     "Right hand expression must be a subtype of "
                             + type + ", but is " + this);

@@ -27,7 +27,7 @@ public class FunctionType extends AbstractType {
                     "Function expected " + this.params.size()
                             + " parameters, but found " + params.size());
 
-        if (!returnType.isBuiltIn())
+        if (!(returnType.isBuiltIn() || (returnType instanceof VoidType)))
             return new ErrorType(ast.getLine(), ast.getColumn(),
                     "Function return type must be built-in");
 
