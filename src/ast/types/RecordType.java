@@ -31,6 +31,13 @@ public class RecordType extends AbstractType {
     }
 
     @Override
+    public int numberOfBytes() {
+        return fields.stream()
+                .mapToInt(rf -> rf.type.numberOfBytes())
+                .sum();
+    }
+
+    @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
     }

@@ -42,6 +42,11 @@ public class FunctionType extends AbstractType {
     }
 
     @Override
+    public int numberOfBytes() {
+        throw new UnsupportedOperationException("Function types do not have a memory size.");
+    }
+
+    @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
     }

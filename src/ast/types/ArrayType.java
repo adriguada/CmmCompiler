@@ -2,6 +2,7 @@ package ast.types;
 
 import ast.expressions.Expression;
 import ast.expressions.Indexing;
+import ast.expressions.IntLiteral;
 import semantic.Visitor;
 import util.ArgumentsCheck;
 
@@ -40,6 +41,11 @@ public class ArrayType extends AbstractType {
 
         return new ErrorType(ast.getLine(), ast.getColumn(),
                 "Not supported indexing operation for types " + this + " and " + type);
+    }
+
+    @Override
+    public int numberOfBytes() {
+        return of.numberOfBytes() * ((IntLiteral) size).value;
     }
 
     @Override

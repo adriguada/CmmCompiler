@@ -37,6 +37,11 @@ public class ErrorType extends AbstractType implements Locatable {
     @Override
     public void returns(Type type, Expression expression) {}
 
+    @Override
+    public int numberOfBytes() {
+        return 0;
+    }
+
 
     @Override
     public String toString() {
