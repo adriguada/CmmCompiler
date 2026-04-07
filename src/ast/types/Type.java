@@ -27,4 +27,6 @@ public interface Type extends ASTNode {
 
     boolean promotesTo(Type type);
     boolean isBuiltIn();
+
+    int numberOfBytes();
 }

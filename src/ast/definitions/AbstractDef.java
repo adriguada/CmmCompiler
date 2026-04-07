@@ -7,7 +7,7 @@ public abstract class AbstractDef extends AbstractLocatable implements Definitio
 
     public String name;
     public Type type;
-    int scope;
+    public int scope;
 
     public AbstractDef(int line, int column, String name, Type type) {
         super(line, column);

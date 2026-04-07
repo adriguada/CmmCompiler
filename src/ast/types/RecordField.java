@@ -8,6 +8,7 @@ public class RecordField extends AbstractLocatable {
 
     public String name;
     public Type type;
+    public int offset;
 
     public RecordField(int line, int column, Type type, String name) {
         super(line, column);

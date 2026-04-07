@@ -5,6 +5,8 @@ import semantic.Visitor;
 
 public class VarDefinition extends AbstractDef implements Definition {
 
+    public int offset;
+
     public VarDefinition(int line, int column, Type type, String name) {
         super(line, column, name, type);
     }

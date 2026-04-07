@@ -27,7 +27,7 @@ P:
     (21) FuncDefinition:    definition1 -> type ID definition2* statement*
 
 A:
-    {    expression.type, statement.returnType    }
+    {    expression.type, (i) statement.returnType    }
 
 R:
     // Expressions

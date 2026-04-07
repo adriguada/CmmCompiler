@@ -1,0 +1,37 @@
+P:
+    (1) FuncDefinition:     funcDefinition -> type ID varDefinition* statement*
+    (2) VarDefinition:      varDefinition -> type ID
+    (3) RecordType:         type -> field*
+    (4) RecordField:        field -> type ID
+    (5) FunctionType:       type1 -> type2 varDefinition*
+
+A:
+    {   varDefinition.offset, field.offset   }
+
+R:
+    // FuncDef
+    (1) int acc = 0;
+        for (VarDefinition vd : varDefinition*) {
+            acc += vd.type.numberOfBytes();
+            vd.offset = -acc;
+        }
+
+    // VarDef
+    (2) if (varDefinition.scope == 0) {
+            varDefinition.offset = globalBytesSum;
+            globalBytesSum += type.numberOfBytes();
+        }
+
+    // RecordType
+    (3) int acc = 0;
+        for (RecordField rf : field*) {
+            rf.offset = acc;
+            acc += rf.type.numberOfBytes();
+        }
+
+    // FunctionType
+    (5) int acc = 0;
+        for (VarDefinition vd: varDefinition*.reversed()) {
+            vd.offset = 4 + acc;
+            acc += vd.type.numberOfBytes();
+        }
