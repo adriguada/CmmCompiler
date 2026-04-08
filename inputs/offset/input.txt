@@ -1,0 +1,31 @@
+ 
+// * Global variables
+int i;                              // offset = 0
+double r;                           // offset = 2
+char c;                             // offset = 6
+
+// * Functions
+int f(int pi, double pr) {          // pi offset = 8, pr offset = 4
+  double lr;                        // offset = -4
+  int li;                           // offset = -6
+  li = pi;
+  lr = pr;
+  return pi;
+}
+
+// * Main program
+void main() {
+  struct {
+    int integer;                        // offset = 0
+    char character;                     // offset = 2
+  } pair;                           // offset = -3
+
+  i = 3;
+  c = 'a';
+  r = 3.8;
+  pair.integer = i;
+  pair.character = c;
+  f(i, r);
+}
+
+

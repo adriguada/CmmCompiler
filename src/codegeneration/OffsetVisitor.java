@@ -7,6 +7,8 @@ import ast.types.RecordField;
 import ast.types.RecordType;
 import semantic.AbstractVisitor;
 
+import java.util.Collections;
+
 public class OffsetVisitor extends AbstractVisitor<Void, Void> {
 
     private int globalOffset = 0;
@@ -59,7 +61,8 @@ public class OffsetVisitor extends AbstractVisitor<Void, Void> {
         functionType.returnType.accept(this, null);
 
         int acc = 0;
-        for (VarDefinition vd : functionType.params) {
+        for (int i = functionType.params.size() - 1; i >= 0; i--) {
+            VarDefinition vd = functionType.params.get(i);
             vd.accept(this, null);
 
             vd.offset = 4 + acc;

@@ -1,4 +1,5 @@
 import ast.Program;
+import codegeneration.OffsetVisitor;
 import errorhandler.ErrorHandler;
 import introspector.model.IntrospectorModel;
 import introspector.view.IntrospectorView;
@@ -32,6 +33,9 @@ public class Main {
 
 		TypeCheckingVisitor typeCheckingVisitor = new TypeCheckingVisitor();
 		ast.accept(typeCheckingVisitor, null);
+
+		OffsetVisitor offsetVisitor = new OffsetVisitor();
+		ast.accept(offsetVisitor, null);
 
 		if (ErrorHandler.getInstance().anyErrors())
 			ErrorHandler.getInstance().showErrors(System.err);
