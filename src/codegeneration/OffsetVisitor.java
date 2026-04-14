@@ -7,8 +7,6 @@ import ast.types.RecordField;
 import ast.types.RecordType;
 import semantic.AbstractVisitor;
 
-import java.util.Collections;
-
 public class OffsetVisitor extends AbstractVisitor<Void, Void> {
 
     private int globalOffset = 0;
