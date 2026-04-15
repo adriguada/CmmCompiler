@@ -1,5 +1,7 @@
-execute[[ Program: program -> definition* ]] =
-                definition*.forEach(def -> execute[[ def ]])
+execute[[ Program: program -> varDefinition* funcDefinition*]] =
+                varDefinition*.forEach(vd -> execute[[ vd ]])
+                funcDefinition*.forEach(fd -> if (fd.name.equals("main")) execute[[ fd ]])
+
                 <halt>
 
 execute[[ FuncDefinition: definition -> type ID varDefinition* statement* ]] =
@@ -13,6 +15,13 @@ execute[[ FuncDefinition: definition -> type ID varDefinition* statement* ]] =
 
                 if (varDefinition*.size() > 0)
                     <enter > -varDefinition*.get(varDefinition*.size()-1).offset
+
+                statement*.forEach(stmt -> execute[[ stmt ]])
+
+                <ret 0, 0, 0>
+
+execute[[ FunctionType: type -> type varDefinition* ]] =
+                varDefinition*.forEach(vd -> execute[[ vd ]])
 
 execute[[ VarDefinition: definition -> type ID ]] =
                 <' * > type.toString() < > ID < (offset > definition.offset <)>

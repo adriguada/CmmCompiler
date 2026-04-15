@@ -1,7 +1,8 @@
 address[[ Variable: exp -> ID ]] =
-                if (exp.definition.offset == 0)
+                if (exp.definition.offset == 0) {
                     <pusha > exp.definition.offset
-                else
+                } else {
                     <pushi BP>
                     <pushi > exp.definition.offset
                     <addi>
+                }
