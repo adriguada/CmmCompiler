@@ -86,7 +86,7 @@ value[[ Arithmetic: exp1 -> exp2 exp3 ]] =
                 }
 
 value[[ UnaryMinus: exp1 -> exp2 ]] =
-                <push> exp1.type.suffix() <0>
+                <push> exp1.type.suffix() < 0>
 
                 value[[ exp2 ]]
                 exp2.type.convertTo(exp1.type);
@@ -98,10 +98,10 @@ value[[ Variable: exp -> ID ]] =
                 <load> exp.type.suffix()
 
 value[[ DoubleLiteral: exp -> REAL_CONSTANT ]] =
-                <pushf> exp.value
+                <pushf > exp.value
 
 value[[ IntLiteral: exp -> INT_CONSTANT ]] =
-                <pushi> exp.value
+                <pushi > exp.value
 
 value[[ CharLiteral: exp -> CHAR_CONSTANT ]] =
-                <pushb> (int) exp.value
+                <pushb > (int) exp.value

@@ -1,3 +1,22 @@
+execute[[ Program: program -> definition* ]] =
+                definition*.forEach(def -> execute[[ def ]])
+                <halt>
+
+execute[[ FuncDefinition: definition -> type ID varDefinition* statement* ]] =
+                ID <:>
+
+                <' * Parameters:>
+                execute[[ type ]]
+
+                <' * Local variables:>
+                varDefinition*.forEach(vd -> execute[[ vd ]])
+
+                if (varDefinition*.size() > 0)
+                    <enter > -varDefinition*.get(varDefinition*.size()-1).offset
+
+execute[[ VarDefinition: definition -> type ID ]] =
+                <' * > type.toString() < > ID < (offset > definition.offset <)>
+
 execute[[ Read: statement -> expression ]] =
                 address[[ expression ]]
                 <in> expression.type.suffix()
