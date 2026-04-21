@@ -31,6 +31,5 @@ public interface Type extends ASTNode {
     int numberOfBytes();
 
     String suffix();
-    String convertTo(Type type);
     Type superType(Type type);
 }

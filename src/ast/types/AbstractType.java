@@ -139,12 +139,6 @@ public abstract class AbstractType implements Type {
     }
 
     @Override
-    public String convertTo(Type type) {
-        assert false: "Cannot convert from type " + this + " to " + type;
-        return null;
-    }
-
-    @Override
     public Type superType(Type type) {
         assert false: "Not supported superType operation for " + this;
         return null;

@@ -99,20 +99,6 @@ public class CharType extends AbstractType {
     }
 
     @Override
-    public String convertTo(Type type) {
-        if (type.equals(CharType.getInstance()))
-            return "";
-        if (type.equals(IntType.getInstance()))
-            return "b2i" + "\n";
-        if (type.equals(DoubleType.getInstance()))
-            return "b2i" + "\n" + IntType.getInstance().convertTo(type);
-        else {
-            assert false : "Cannot convert from " + this + " to " + type;
-            return null;
-        }
-    }
-
-    @Override
     public Type superType(Type type) {
         if (type.equals(CharType.getInstance()))
             return instance;

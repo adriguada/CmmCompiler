@@ -74,20 +74,6 @@ public class DoubleType extends AbstractType {
     }
 
     @Override
-    public String convertTo(Type type) {
-        if (type.equals(CharType.getInstance()))
-            return "f2i" + "\n" + IntType.getInstance().convertTo(type);
-        if (type.equals(DoubleType.getInstance()))
-            return "";
-        if (type.equals(IntType.getInstance()))
-            return "f2i" + "\n";
-        else {
-            assert false : "Cannot convert from " + this + " to " + type;
-            return null;
-        }
-    }
-
-    @Override
     public Type superType(Type type) {
         if (type.equals(CharType.getInstance())
             || type.equals(IntType.getInstance())
