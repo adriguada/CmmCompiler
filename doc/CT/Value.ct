@@ -1,3 +1,11 @@
+value[[ Indexing: expression1 -> expression2 expression3 ]] =
+                address[[ expression1 ]]
+                <load> expression1.type.suffix()
+
+value[[ FieldAccess: expression1 -> expression2 ID ]] =
+                address[[ expression1 ]]
+                <load> expression1.type.suffix()
+
 value[[ Cast: exp1 -> type exp2 ]] =
                 value[[ exp2 ]]
                 exp2.type.convertTo(type)

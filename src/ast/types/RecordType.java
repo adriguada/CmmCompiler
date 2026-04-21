@@ -37,6 +37,13 @@ public class RecordType extends AbstractType {
                 .sum();
     }
 
+    public RecordField getField(String field) {
+        return fields.stream()
+                .filter(f -> f.name.equals(field))
+                .findFirst()
+                .orElse(null);
+    }
+
     @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);

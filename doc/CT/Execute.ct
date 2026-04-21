@@ -1,3 +1,37 @@
+execute[[ While: statement -> expression statement* ]] =
+                String conditionLabel = cg.nextLabel(),
+                    exitLabel = cg.nextLabel()
+
+                conditionLabel <:>
+
+                value[[ expression ]]
+                <jz > exitLabel
+
+                statement*.forEach(stmt -> execute[[ stmt ]])
+                <jmp > conditionLabel
+
+                exitLabel <:>
+
+execute[[ IfElse: statement -> expression statement1* statement2* ]] =
+                String elseLabel = cg.nextLabel(),
+                    exitLabel = cg.nextLabel()
+
+                value[[ expression ]]
+                if (statement2*.isEmpty())
+                    <jz > exitLabel
+                else
+                    <jz > elseLabel
+
+                statement1*.forEach(stmt -> execute[[ stmt ]])
+                <jmp > exitLabel
+
+                if (!statement2*.isEmpty()) {
+                    elseLabel <:>
+                    statement2*.forEach(stmt -> execute[[ stmt ]])
+                }
+
+                exitLabel <:>
+
 execute[[ Program: program -> varDefinition* funcDefinition*]] =
                 <call main>
                 <halt>
