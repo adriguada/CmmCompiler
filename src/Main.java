@@ -53,9 +53,13 @@ public class Main {
 
 			// Write code to output file
 			String outputFile = args[1];
-			CodeGenerator cg = new CodeGenerator(outputFile);
-			ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor(cg);
-			ast.accept(executeCGVisitor, null);
+
+			try (CodeGenerator cg = new CodeGenerator(outputFile)) {
+				ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor(cg);
+				ast.accept(executeCGVisitor, null);
+			} catch (Exception e) {
+				System.err.println(e.getMessage());
+			}
 		}
 	}
 

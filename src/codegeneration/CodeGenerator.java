@@ -8,7 +8,7 @@ import ast.types.Type;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
-public class CodeGenerator {
+public class CodeGenerator implements AutoCloseable{
 
     private final PrintWriter out;
 
@@ -193,5 +193,10 @@ public class CodeGenerator {
 
     public void printLine(int line) {
         out.println("#line\t" + line);
+    }
+
+    @Override
+    public void close() {
+        out.close();
     }
 }
