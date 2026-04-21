@@ -24,7 +24,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
                 code += definition.accept(this, param);
 
         code += "call main" + "\n";
-        code += "halt";
+        code += "halt" + "\n";
 
         for (Definition definition : ast.definitions)
             if (definition instanceof FuncDefinition)
@@ -78,7 +78,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
 
         code += ast.right.getType().convertTo(ast.left.getType());
 
-        code += "store" + ast.left.getType().suffix();
+        code += "store" + ast.left.getType().suffix() + "\n";
 
         return code;
     }
@@ -88,8 +88,8 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
         String code = "";
 
         code += ast.expression.accept(addressCGVisitor, null);
-        code += "in" + ast.expression.getType().suffix();
-        code += "store" + ast.expression.getType().suffix();
+        code += "in" + ast.expression.getType().suffix() + "\n";
+        code += "store" + ast.expression.getType().suffix() + "\n";
 
         return code;
     }
@@ -99,7 +99,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
         String code = "";
 
         code += ast.expression.accept(valueCGVisitor, null);
-        code += "out" + ast.expression.getType().suffix();
+        code += "out" + ast.expression.getType().suffix() + "\n";
 
         return code;
     }
