@@ -20,9 +20,7 @@ public class FieldAccess extends AbstractExpression {
 
     @Override
     public String toString() {
-        return accessing.getClass().getSimpleName() + " "
-                + "." + " "
-                + field;
+        return accessing + "." + field;
     }
 
     @Override

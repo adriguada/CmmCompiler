@@ -17,7 +17,7 @@ public class Write extends AbstractLocatable implements Statement {
 
     @Override
     public String toString() {
-        return "write " + expression.getClass().getSimpleName();
+        return "write " + expression;
     }
 
     @Override

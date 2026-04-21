@@ -37,8 +37,7 @@ public class IfElse extends AbstractLocatable implements Statement {
 
     @Override
     public String toString() {
-        return "if ( " + condition.getClass().getSimpleName() + " ) "
-                + (Objects.isNull(elseBody)? "..." : "else ...");
+        return "if ( " + condition + " ) { ... }";
     }
 
     @Override

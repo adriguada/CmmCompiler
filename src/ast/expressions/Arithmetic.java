@@ -23,9 +23,9 @@ public class Arithmetic extends AbstractExpression {
 
     @Override
     public String toString() {
-        return left.getClass().getSimpleName() + " "
+        return left + " "
                 + operator + " "
-                + right.getClass().getSimpleName();
+                + right;
     }
 
     @Override

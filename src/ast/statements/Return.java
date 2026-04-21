@@ -16,7 +16,7 @@ public class Return extends AbstractLocatable implements Statement {
 
     @Override
     public String toString() {
-        return "return " + expression.getClass().getSimpleName();
+        return "return " + expression;
     }
 
     @Override

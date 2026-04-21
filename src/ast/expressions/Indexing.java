@@ -19,10 +19,7 @@ public class Indexing extends AbstractExpression {
 
     @Override
     public String toString() {
-        return indexing.getClass().getSimpleName() + " "
-                + "[" + " "
-                + index.getClass().getSimpleName() + " "
-                + "]";
+        return indexing + "[" + index + "]";
     }
 
     @Override

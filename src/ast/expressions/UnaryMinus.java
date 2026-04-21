@@ -17,7 +17,7 @@ public class UnaryMinus extends AbstractExpression {
 
     @Override
     public String toString() {
-        return "-" + expression.getClass().getSimpleName();
+        return "-" + expression;
     }
 
     @Override

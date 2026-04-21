@@ -23,7 +23,7 @@ public class While extends AbstractLocatable implements Statement {
 
     @Override
     public String toString() {
-        return "while ( " + condition.getClass().getSimpleName() + " ) ...";
+        return "while ( " + condition + " ) ...";
     }
 
     @Override

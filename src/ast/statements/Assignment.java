@@ -20,9 +20,7 @@ public class Assignment extends AbstractLocatable implements Statement {
 
     @Override
     public String toString() {
-        return left.getClass().getSimpleName()
-                + " = "
-                + right.getClass().getSimpleName();
+        return left + " = " + right;
     }
 
     @Override

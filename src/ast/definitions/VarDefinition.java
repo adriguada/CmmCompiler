@@ -17,7 +17,7 @@ public class VarDefinition extends AbstractDef implements Definition {
 
     @Override
     public String toString() {
-        return type.getClass().getSimpleName() + " " + name;
+        return type + " " + name;
     }
 
     @Override

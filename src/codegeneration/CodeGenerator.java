@@ -1,6 +1,7 @@
 package codegeneration;
 
 import ast.definitions.VarDefinition;
+import ast.statements.Statement;
 import ast.types.CharType;
 import ast.types.IntType;
 import ast.types.Type;
@@ -203,7 +204,7 @@ public class CodeGenerator implements AutoCloseable{
     }
 
     public void printLocalVariables() {
-        out.println("\n\t\t' * Local variables:");
+        out.println("\t\t' * Local variables:");
     }
 
     public void printParameters() {
@@ -212,6 +213,10 @@ public class CodeGenerator implements AutoCloseable{
 
     public void printSource() {
         out.println("#source \"" + inputFile + "\"");
+    }
+
+    public void printStatement(Statement s) {
+        out.println("\t\t# " + s);
     }
 
     @Override

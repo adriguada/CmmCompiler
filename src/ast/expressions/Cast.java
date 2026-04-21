@@ -21,7 +21,7 @@ public class Cast extends AbstractExpression {
 
     @Override
     public String toString() {
-        return "(" + castType + ")" + " " + casting.getClass().getSimpleName();
+        return "(" + castType + ")" + " " + casting;
     }
 
     @Override

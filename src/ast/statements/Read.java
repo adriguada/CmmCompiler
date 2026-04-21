@@ -18,7 +18,7 @@ public class Read extends AbstractLocatable implements Statement {
 
     @Override
     public String toString() {
-        return "read " + expression.getClass().getSimpleName();
+        return "read " + expression;
     }
 
     @Override

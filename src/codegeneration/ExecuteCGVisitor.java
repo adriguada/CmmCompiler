@@ -55,6 +55,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
 
         for (Statement stmt : ast.stmts) {
             cg.printLine(stmt.getLine());
+            cg.printStatement(stmt);
             stmt.accept(this, null);
         }
 

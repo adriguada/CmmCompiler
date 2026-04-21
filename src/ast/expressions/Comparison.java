@@ -23,9 +23,7 @@ public class Comparison extends AbstractExpression {
 
     @Override
     public String toString() {
-        return left.getClass().getSimpleName() + " "
-                + operator + " "
-                + right.getClass().getSimpleName();
+        return left + " " + operator + " " + right;
     }
 
     @Override
