@@ -82,7 +82,7 @@ value[[ Arithmetic: exp1 -> exp2 exp3 ]] =
                         <mod> exp1.type.suffix()
                         break;
                     default:
-                        assert false: "Wrong logical operator.";
+                        assert false: "Wrong arithmetic operator.";
                 }
 
 value[[ UnaryMinus: exp1 -> exp2 ]] =

@@ -132,4 +132,22 @@ public abstract class AbstractType implements Type {
         return false;
     }
 
+    @Override
+    public String suffix() {
+        assert false: "No suffix for type " + this;
+        return null;
+    }
+
+    @Override
+    public String convertTo(Type type) {
+        assert false: "Cannot convert from type " + this + " to " + type;
+        return null;
+    }
+
+    @Override
+    public Type superType(Type type) {
+        assert false: "Not supported superType operation for " + this;
+        return null;
+    }
+
 }

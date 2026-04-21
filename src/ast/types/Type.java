@@ -29,4 +29,8 @@ public interface Type extends ASTNode {
     boolean isBuiltIn();
 
     int numberOfBytes();
+
+    String suffix();
+    String convertTo(Type type);
+    Type superType(Type type);
 }

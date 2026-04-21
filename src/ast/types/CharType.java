@@ -94,6 +94,34 @@ public class CharType extends AbstractType {
     }
 
     @Override
+    public String suffix() {
+        return "b";
+    }
+
+    @Override
+    public String convertTo(Type type) {
+        if (type.equals(IntType.getInstance()))
+            return "b2i" + "\n";
+        else {
+            assert false : "Cannot convert from " + this + " to " + type;
+            return null;
+        }
+    }
+
+    @Override
+    public Type superType(Type type) {
+        if (type.equals(CharType.getInstance()))
+            return instance;
+        if (type.equals(IntType.getInstance())
+            || type.equals(DoubleType.getInstance()))
+            return type;
+        else {
+            assert false : "Not supported superType operation for " + type;
+            return null;
+        }
+    }
+
+    @Override
     public <TP, TR> TR accept(Visitor<TP, TR> visitor, TP param) {
         return visitor.visit(this, param);
     }

@@ -1,7 +1,5 @@
 execute[[ Program: program -> varDefinition* funcDefinition*]] =
-                varDefinition*.forEach(vd -> execute[[ vd ]])
-                funcDefinition*.forEach(fd -> if (fd.name.equals("main")) execute[[ fd ]])
-
+                <call main>
                 <halt>
 
 execute[[ FuncDefinition: definition -> type ID varDefinition* statement* ]] =
