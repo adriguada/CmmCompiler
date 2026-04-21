@@ -52,9 +52,10 @@ public class Main {
 			new IntrospectorView("Introspector", model);
 
 			// Write code to output file
+			String inputFile = args[0];
 			String outputFile = args[1];
 
-			try (CodeGenerator cg = new CodeGenerator(outputFile)) {
+			try (CodeGenerator cg = new CodeGenerator(inputFile, outputFile)) {
 				ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor(cg);
 				ast.accept(executeCGVisitor, null);
 			} catch (Exception e) {

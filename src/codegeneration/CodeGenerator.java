@@ -11,9 +11,12 @@ import java.io.PrintWriter;
 public class CodeGenerator implements AutoCloseable{
 
     private final PrintWriter out;
+    private final String inputFile;
 
-    public CodeGenerator(String outputFile) throws FileNotFoundException {
+    public CodeGenerator(String inputFile, String outputFile)
+            throws FileNotFoundException {
         this.out = new PrintWriter(outputFile);
+        this.inputFile = inputFile;
     }
 
     public void convertTo(Type t1, Type t2) {
@@ -22,26 +25,26 @@ public class CodeGenerator implements AutoCloseable{
 
         if (t1.equals(CharType.getInstance())) {
             if (t2.equals(IntType.getInstance()))
-                out.println("\tb2i");
+                out.println("\t\tb2i");
             else {
-                out.println("\tb2i");
-                out.println("\ti2f");
+                out.println("\t\tb2i");
+                out.println("\t\ti2f");
             }
         }
 
-        if (t1.equals(IntType.getInstance())) {
+        else if (t1.equals(IntType.getInstance())) {
             if (t2.equals(CharType.getInstance()))
-                out.println("\ti2b");
+                out.println("\t\ti2b");
             else
-                out.println("\ti2f");
+                out.println("\t\ti2f");
         }
 
         else {
             if (t2.equals(CharType.getInstance())) {
-                out.println("\tf2i");
-                out.println("\ti2b");
+                out.println("\t\tf2i");
+                out.println("\t\ti2b");
             } else {
-                out.println("\tf2i");
+                out.println("\t\tf2i");
             }
         }
     }
@@ -71,22 +74,22 @@ public class CodeGenerator implements AutoCloseable{
     public void comparison(String op, Type type) {
         switch (op) {
             case "<":
-                out.println("\tlt" + type.suffix());
+                out.println("\t\tlt" + type.suffix());
                 break;
             case ">":
-                out.println("\tgt" + type.suffix());
+                out.println("\t\tgt" + type.suffix());
                 break;
             case "<=":
-                out.println("\tle" + type.suffix());
+                out.println("\t\tle" + type.suffix());
                 break;
             case ">=":
-                out.println("\tge" + type.suffix());
+                out.println("\t\tge" + type.suffix());
                 break;
             case "==":
-                out.println("\teq" + type.suffix());
+                out.println("\t\teq" + type.suffix());
                 break;
             case "!=":
-                out.println("\tne" + type.suffix());
+                out.println("\t\tne" + type.suffix());
                 break;
             default:
                 assert false: "Wrong comparison operator.";
@@ -96,10 +99,10 @@ public class CodeGenerator implements AutoCloseable{
     public void logical(String op) {
         switch (op) {
             case "&&":
-                out.println("\tand");
+                out.println("\t\tand");
                 break;
             case "||":
-                out.println("\tor");
+                out.println("\t\tor");
                 break;
             default:
                 assert false: "Wrong logical operator";
@@ -107,63 +110,63 @@ public class CodeGenerator implements AutoCloseable{
     }
 
     public void not() {
-        out.println("\tnot");
+        out.println("\t\tnot");
     }
 
     public void pusha(int address) {
-        out.println("\tpusha " + address);
+        out.println("\t\tpusha " + address);
     }
 
     public void pushb(char character) {
-        out.println("\tpushb " + (int) character);
+        out.println("\t\tpushb " + (int) character);
     }
 
     public void pushi(int integer) {
-        out.println("\tpushi " + integer);
+        out.println("\t\tpushi " + integer);
     }
 
     public void pushf(double floatingPoint) {
-        out.println("\tpushf " + floatingPoint);
+        out.println("\t\tpushf " + floatingPoint);
     }
 
     public void pushBP() {
-        out.println("\tpush BP");
+        out.println("\t\tpush BP");
     }
 
     public void add(Type type) {
-        out.println("\tadd" + type.suffix());
+        out.println("\t\tadd" + type.suffix());
     }
 
     public void sub(Type type) {
-        out.println("\tsub" + type.suffix());
+        out.println("\t\tsub" + type.suffix());
     }
 
     public void div(Type type) {
-        out.println("\tdiv" + type.suffix());
+        out.println("\t\tdiv" + type.suffix());
     }
 
     public void mul(Type type) {
-        out.println("\tmul" + type.suffix());
+        out.println("\t\tmul" + type.suffix());
     }
 
     public void mod(Type type) {
-        out.println("\tmod" + type.suffix());
+        out.println("\t\tmod" + type.suffix());
     }
 
     public void load(Type type) {
-        out.println("\tload" + type.suffix());
+        out.println("\t\tload" + type.suffix());
     }
 
     public void store(Type type) {
-        out.println("\tstore" + type.suffix());
+        out.println("\t\tstore" + type.suffix());
     }
 
     public void in(Type type) {
-        out.println("\tin" + type.suffix());
+        out.println("\t\tin" + type.suffix());
     }
 
     public void out(Type type) {
-        out.println("\tout" + type.suffix());
+        out.println("\t\tout" + type.suffix());
     }
 
     public void functionLabel(String name) {
@@ -171,28 +174,44 @@ public class CodeGenerator implements AutoCloseable{
     }
 
     public void enter(int funcSize) {
-        out.println("\tenter " + funcSize);
+        out.println("\t\tenter " + funcSize);
     }
 
     public void ret(int a, int b, int c) {
-        out.println("\tret " + a + ", " + b + ", " + c);
+        out.println("\t\tret " + a + ", " + b + ", " + c);
     }
 
     public void call(String func) {
-        out.println("\tcall " + func);
+        out.println("call " + func);
     }
 
     public void halt() {
-        out.println("\thalt");
+        out.println("halt\n");
     }
 
     public void printVarDefinition(VarDefinition vd) {
-        out.println("' * " + vd.getType().toString() + " " + vd.getName()
+        out.println("\t\t' * " + vd.getType().toString() + " " + vd.getName()
                 + " (offset " + vd.offset + ")");
     }
 
     public void printLine(int line) {
-        out.println("#line\t" + line);
+        out.println("\n#line\t" + line);
+    }
+
+    public void printGlobalVariables() {
+        out.println("\n\t\t' * Global variables:");
+    }
+
+    public void printLocalVariables() {
+        out.println("\n\t\t' * Local variables:");
+    }
+
+    public void printParameters() {
+        out.println("\n\t\t' * Parameters:");
+    }
+
+    public void printSource() {
+        out.println("#source \"" + inputFile + "\"");
     }
 
     @Override

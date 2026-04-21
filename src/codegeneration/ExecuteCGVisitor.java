@@ -26,6 +26,8 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
 
     @Override
     public Void visit(Program ast, Void param) {
+        cg.printSource();
+        cg.printGlobalVariables();
         for (Definition definition : ast.definitions)
             if (definition instanceof VarDefinition)
                 definition.accept(this, param);
@@ -45,11 +47,11 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
         cg.functionLabel(ast.name);
         ast.getType().accept(this, null);
 
-        for (VarDefinition var : ast.vars)
-            var.accept(this, null);
-
-        if (!ast.vars.isEmpty())
+        if (!ast.vars.isEmpty()) {
+            cg.printLocalVariables();
+            ast.vars.forEach(var -> var.accept(this, null));
             cg.enter(-ast.vars.getLast().offset);
+        }
 
         for (Statement stmt : ast.stmts) {
             cg.printLine(stmt.getLine());
@@ -62,6 +64,9 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
 
     @Override
     public Void visit(FunctionType ast, Void param) {
+        if (!ast.params.isEmpty())
+            cg.printParameters();
+
         for (VarDefinition var : ast.params)
             var.accept(this, null);
 
