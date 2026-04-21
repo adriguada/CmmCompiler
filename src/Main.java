@@ -1,4 +1,5 @@
 import ast.Program;
+import codegeneration.ExecuteCGVisitor;
 import codegeneration.OffsetVisitor;
 import errorhandler.ErrorHandler;
 import introspector.model.IntrospectorModel;
@@ -8,6 +9,10 @@ import parser.*;
 import org.antlr.v4.runtime.*;
 import semantic.IdentificationVisitor;
 import semantic.TypeCheckingVisitor;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.UUID;
 
 public class Main {
 	
@@ -44,6 +49,12 @@ public class Main {
 			IntrospectorModel model=new IntrospectorModel(
 					"Program", ast);
 			new IntrospectorView("Introspector", model);
+
+			ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor();
+			String code = ast.accept(executeCGVisitor, null);
+
+			Files.writeString(Path.of("outputs/output-" + UUID.randomUUID() + ".txt"),
+					code);
 		}
 	}
 

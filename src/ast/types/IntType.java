@@ -99,6 +99,8 @@ public class IntType extends AbstractType {
 
     @Override
     public String convertTo(Type type) {
+        if (type.equals(IntType.getInstance()))
+            return "";
         if (type.equals(DoubleType.getInstance()))
             return "i2f" + "\n";
         else if (type.equals(CharType.getInstance()))

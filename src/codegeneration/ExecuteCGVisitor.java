@@ -1,6 +1,7 @@
 package codegeneration;
 
 import ast.Program;
+import ast.definitions.Definition;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
 import ast.statements.Assignment;
@@ -18,8 +19,16 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
     public String visit(Program ast, Void param) {
         String code = "";
 
+        for (Definition definition : ast.definitions)
+            if (definition instanceof VarDefinition)
+                code += definition.accept(this, param);
+
         code += "call main" + "\n";
         code += "halt";
+
+        for (Definition definition : ast.definitions)
+            if (definition instanceof FuncDefinition)
+                code += definition.accept(this, param);
 
         return code;
     }
@@ -29,7 +38,6 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
         String code = "";
 
         code += ast.name + ":" + "\n";
-
         code += ast.getType().accept(this, null);
 
         for (VarDefinition var : ast.vars)
@@ -42,7 +50,6 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
             code += stmt.accept(this, null);
 
         code += "ret 0, 0, 0" + "\n";
-
         return code;
     }
 
