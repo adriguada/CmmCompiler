@@ -9,98 +9,97 @@ import ast.statements.Read;
 import ast.statements.Statement;
 import ast.statements.Write;
 import ast.types.FunctionType;
+import util.ArgumentsCheck;
 
 public class ExecuteCGVisitor extends AbstractCGVisitor {
 
-    AddressCGVisitor addressCGVisitor = new AddressCGVisitor();
-    ValueCGVisitor valueCGVisitor = new ValueCGVisitor();
+    private final CodeGenerator cg;
+    private final AddressCGVisitor addressCGVisitor;
+    private final ValueCGVisitor valueCGVisitor;
+
+    public ExecuteCGVisitor(CodeGenerator cg) {
+        ArgumentsCheck.isNotNull(cg);
+        this.cg = cg;
+        this.addressCGVisitor = new AddressCGVisitor(cg);
+        this.valueCGVisitor = new ValueCGVisitor(cg);
+    }
 
     @Override
-    public String visit(Program ast, Void param) {
-        String code = "";
-
+    public Void visit(Program ast, Void param) {
         for (Definition definition : ast.definitions)
             if (definition instanceof VarDefinition)
-                code += definition.accept(this, param);
+                definition.accept(this, param);
 
-        code += "call main" + "\n";
-        code += "halt" + "\n";
+        cg.call("main");
+        cg.halt();
 
         for (Definition definition : ast.definitions)
             if (definition instanceof FuncDefinition)
-                code += definition.accept(this, param);
+                definition.accept(this, param);
 
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(FuncDefinition ast, Void param) {
-        String code = "";
-
-        code += ast.name + ":" + "\n";
-        code += ast.getType().accept(this, null);
+    public Void visit(FuncDefinition ast, Void param) {
+        cg.functionLabel(ast.name);
+        ast.getType().accept(this, null);
 
         for (VarDefinition var : ast.vars)
-            code += var.accept(this, null);
+            var.accept(this, null);
 
         if (!ast.vars.isEmpty())
-            code += "enter " + -ast.vars.getLast().offset + "\n";
+            cg.enter(-ast.vars.getLast().offset);
 
-        for (Statement stmt : ast.stmts)
-            code += stmt.accept(this, null);
+        for (Statement stmt : ast.stmts) {
+            cg.printLine(stmt.getLine());
+            stmt.accept(this, null);
+        }
 
-        code += "ret 0, 0, 0" + "\n";
-        return code;
+        cg.ret(0, 0, 0);
+        return null;
     }
 
     @Override
-    public String visit(FunctionType ast, Void param) {
-        String code = "";
-
+    public Void visit(FunctionType ast, Void param) {
         for (VarDefinition var : ast.params)
-            code += var.accept(this, null);
+            var.accept(this, null);
 
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(VarDefinition ast, Void param) {
-        return "' * " + ast.getType().toString() + " " + ast.getName()
-                + " (offset " + ast.offset + ")" + '\n';
+    public Void visit(VarDefinition ast, Void param) {
+        cg.printVarDefinition(ast);
+
+        return null;
     }
 
     @Override
-    public String visit(Assignment ast, Void param) {
-        String code = "";
+    public Void visit(Assignment ast, Void param) {
+        ast.left.accept(addressCGVisitor, null);
+        ast.right.accept(valueCGVisitor, null);
 
-        code += ast.left.accept(addressCGVisitor, null);
-        code += ast.right.accept(valueCGVisitor, null);
+        cg.convertTo(ast.right.getType(), ast.left.getType());
+        cg.store(ast.left.getType());
 
-        code += ast.right.getType().convertTo(ast.left.getType());
-
-        code += "store" + ast.left.getType().suffix() + "\n";
-
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(Read ast, Void param) {
-        String code = "";
+    public Void visit(Read ast, Void param) {
+        ast.expression.accept(addressCGVisitor, null);
+        cg.in(ast.expression.getType());
+        cg.store(ast.expression.getType());
 
-        code += ast.expression.accept(addressCGVisitor, null);
-        code += "in" + ast.expression.getType().suffix() + "\n";
-        code += "store" + ast.expression.getType().suffix() + "\n";
-
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(Write ast, Void param) {
-        String code = "";
+    public Void visit(Write ast, Void param) {
+        ast.expression.accept(valueCGVisitor, null);
+        cg.out(ast.expression.getType());
 
-        code += ast.expression.accept(valueCGVisitor, null);
-        code += "out" + ast.expression.getType().suffix() + "\n";
-
-        return code;
+        return null;
     }
 }

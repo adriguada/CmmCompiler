@@ -3,166 +3,119 @@ package codegeneration;
 import ast.expressions.*;
 import ast.types.IntType;
 import ast.types.Type;
+import util.ArgumentsCheck;
 
 public class ValueCGVisitor extends AbstractCGVisitor {
 
-    AddressCGVisitor addressCGVisitor = new AddressCGVisitor();
+    private final CodeGenerator cg;
+    private final AddressCGVisitor addressCGVisitor;
 
-    @Override
-    public String visit(Arithmetic exp, Void param) {
-        String code = "";
-
-        code += exp.left.accept(this, null);
-        code += exp.left.getType().convertTo(exp.getType());
-
-        code += exp.right.accept(this, null);
-        code += exp.right.getType().convertTo(exp.getType());
-
-        switch (exp.operator) {
-            case "+":
-                code += "add" + exp.getType().suffix() + "\n";
-                break;
-            case "-":
-                code += "sub" + exp.getType().suffix() + "\n";
-                break;
-            case "/":
-                code += "div" + exp.getType().suffix() + "\n";
-                break;
-            case "*":
-                code += "mul" + exp.getType().suffix() + "\n";
-                break;
-            case "%":
-                code += "mod" + exp.getType().suffix() + "\n";
-                break;
-            default:
-                assert false: "Wrong arithmetic operator";
-        }
-
-        return code;
+    public ValueCGVisitor(CodeGenerator cg) {
+        ArgumentsCheck.isNotNull(cg);
+        this.cg = cg;
+        this.addressCGVisitor = new AddressCGVisitor(cg);
     }
 
     @Override
-    public String visit(Cast exp, Void param) {
-        String code = "";
+    public Void visit(Arithmetic exp, Void param) {
+        exp.left.accept(this, null);
+        cg.convertTo(exp.left.getType(), exp.getType());
 
-        code += exp.casting.accept(this, null);
-        code += exp.casting.getType().convertTo(exp.castType);
+        exp.right.accept(this, null);
+        cg.convertTo(exp.right.getType(), exp.getType());
 
-        return code;
+        cg.arithmetic(exp.operator, exp.getType());
+
+        return null;
     }
 
     @Override
-    public String visit(CharLiteral exp, Void param) {
-        return "pushb " + (int) exp.value + "\n";
+    public Void visit(Cast exp, Void param) {
+        exp.casting.accept(this, null);
+        cg.convertTo(exp.casting.getType(), exp.castType);
+
+        return null;
     }
 
     @Override
-    public String visit(Comparison exp, Void param) {
-        String code = "";
+    public Void visit(CharLiteral exp, Void param) {
+        cg.pushb(exp.value);
 
+        return null;
+    }
+
+    @Override
+    public Void visit(Comparison exp, Void param) {
         Type superType = exp.getType()
                 .superType(exp.left.getType())
                 .superType(exp.right.getType());
 
-        code += exp.left.accept(this, null);
-        code += exp.left.getType().convertTo(superType);
+        exp.left.accept(this, null);
+        cg.convertTo(exp.left.getType(), superType);
 
-        code += exp.right.accept(this, null);
-        code += exp.right.getType().convertTo(superType);
+        exp.right.accept(this, null);
+        cg.convertTo(exp.right.getType(), superType);
 
-        switch (exp.operator) {
-            case "<":
-                code += "lt" + superType.suffix() + "\n";
-                break;
-            case ">":
-                code += "gt" + superType.suffix() + "\n";
-                break;
-            case "<=":
-                code += "le" + superType.suffix() + "\n";
-                break;
-            case ">=":
-                code += "ge" + superType.suffix() + "\n";
-                break;
-            case "==":
-                code += "eq" + superType.suffix() + "\n";
-                break;
-            case "!=":
-                code += "ne" + superType.suffix() + "\n";
-                break;
-            default:
-                assert false: "Wrong comparison operator.";
-        }
+        cg.comparison(exp.operator, superType);
 
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(DoubleLiteral exp, Void param) {
-        return "pushf " + exp.value + "\n";
+    public Void visit(DoubleLiteral exp, Void param) {
+        cg.pushf(exp.value);
+
+        return null;
     }
 
     @Override
-    public String visit(IntLiteral exp, Void param) {
-        return "pushi " + exp.value + "\n";
+    public Void visit(IntLiteral exp, Void param) {
+        cg.pushi(exp.value);
+
+        return null;
     }
 
     @Override
-    public String visit(Logical exp, Void param) {
-        String code = "";
+    public Void visit(Logical exp, Void param) {
+        exp.left.accept(this, null);
+        cg.convertTo(exp.left.getType(), IntType.getInstance());
 
-        code += exp.left.accept(this, null);
-        code += exp.left.getType().convertTo(IntType.getInstance());
+        exp.right.accept(this, null);
+        cg.convertTo(exp.right.getType(), IntType.getInstance());
 
-        code += exp.right.accept(this, null);
-        code += exp.right.getType().convertTo(IntType.getInstance());
+        cg.logical(exp.operator);
 
-        switch (exp.operator) {
-            case "&&":
-                code += "and" + "\n";
-                break;
-            case "||":
-                code += "or" + "\n";
-                break;
-            default:
-                assert false: "Wrong logical operator";
-        }
-
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(Negation exp, Void param) {
-        String code = "";
+    public Void visit(Negation exp, Void param) {
+        exp.expression.accept(this, null);
+        cg.convertTo(exp.expression.getType(), IntType.getInstance());
 
-        code += exp.expression.accept(this, null);
-        code += exp.expression.getType().convertTo(IntType.getInstance());
+        cg.not();
 
-        code += "not" + "\n";
-
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(UnaryMinus exp, Void param) {
-        String code = "";
+    public Void visit(UnaryMinus exp, Void param) {
+        exp.expression.accept(this, null);
+        cg.convertTo(exp.expression.getType(), exp.getType());
 
-        code += "push" + exp.getType().suffix() + " 0" + "\n";
+        cg.pushi(-1);
+        cg.convertTo(IntType.getInstance(), exp.getType());
 
-        code += exp.expression.accept(this, null);
-        code += exp.expression.getType().convertTo(exp.getType());
+        cg.mul(exp.getType());
 
-        code += "sub" + exp.getType().suffix() + "\n";
-
-        return code;
+        return null;
     }
 
     @Override
-    public String visit(Variable exp, Void param) {
-        String code = "";
+    public Void visit(Variable exp, Void param) {
+        exp.accept(addressCGVisitor, null);
+        cg.load(exp.getType());
 
-        code += exp.accept(addressCGVisitor, null);
-        code += "load" + exp.getType().suffix() + "\n";
-
-        return code;
+        return null;
     }
 }

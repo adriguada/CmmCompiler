@@ -1,4 +1,5 @@
 import ast.Program;
+import codegeneration.CodeGenerator;
 import codegeneration.ExecuteCGVisitor;
 import codegeneration.OffsetVisitor;
 import errorhandler.ErrorHandler;
@@ -50,11 +51,11 @@ public class Main {
 					"Program", ast);
 			new IntrospectorView("Introspector", model);
 
-			ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor();
-			String code = ast.accept(executeCGVisitor, null);
-
-			Files.writeString(Path.of("outputs/output-" + UUID.randomUUID() + ".txt"),
-					code);
+			// Write code to output file
+			String outputFile = args[1];
+			CodeGenerator cg = new CodeGenerator(outputFile);
+			ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor(cg);
+			ast.accept(executeCGVisitor, null);
 		}
 	}
 
