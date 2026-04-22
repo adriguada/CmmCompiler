@@ -118,4 +118,20 @@ public class ValueCGVisitor extends AbstractCGVisitor {
 
         return null;
     }
+
+    @Override
+    public Void visit(Indexing exp, Void param) {
+        exp.accept(addressCGVisitor, null);
+        cg.load(exp.getType());
+
+        return null;
+    }
+
+    @Override
+    public Void visit(FieldAccess exp, Void param) {
+        exp.accept(addressCGVisitor, null);
+        cg.load(exp.getType());
+
+        return null;
+    }
 }

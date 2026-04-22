@@ -1,17 +1,22 @@
 package codegeneration;
 
 import ast.definitions.VarDefinition;
+import ast.expressions.FieldAccess;
+import ast.expressions.Indexing;
 import ast.expressions.Variable;
 import ast.types.IntType;
+import ast.types.RecordType;
 import util.ArgumentsCheck;
 
 public class AddressCGVisitor extends AbstractCGVisitor {
 
     private final CodeGenerator cg;
+    private final ValueCGVisitor valueCGVisitor;
 
     public AddressCGVisitor(CodeGenerator cg) {
         ArgumentsCheck.isNotNull(cg);
         this.cg = cg;
+        this.valueCGVisitor = new ValueCGVisitor(cg);
     }
 
     @Override
@@ -23,6 +28,33 @@ public class AddressCGVisitor extends AbstractCGVisitor {
             cg.pushi(((VarDefinition) variable.definition).offset);
             cg.add(IntType.getInstance());
         }
+
+        return null;
+    }
+
+    @Override
+    public Void visit(Indexing ast, Void param) {
+        ast.indexing.accept(this, null);
+
+        cg.pushi(ast.getType().numberOfBytes());
+
+        ast.index.accept(valueCGVisitor, null);
+        cg.convertTo(ast.index.getType(), IntType.getInstance());
+
+        cg.mul(IntType.getInstance());
+
+        cg.add(IntType.getInstance());
+
+        return null;
+    }
+
+    @Override
+    public Void visit(FieldAccess ast, Void param) {
+        ast.accessing.accept(this, null);
+
+        cg.pushi(((RecordType) ast.accessing.getType()).getField(ast.field).offset);
+
+        cg.add(IntType.getInstance());
 
         return null;
     }
