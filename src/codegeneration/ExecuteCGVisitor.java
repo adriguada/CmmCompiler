@@ -4,10 +4,7 @@ import ast.Program;
 import ast.definitions.Definition;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
-import ast.statements.Assignment;
-import ast.statements.Read;
-import ast.statements.Statement;
-import ast.statements.Write;
+import ast.statements.*;
 import ast.types.FunctionType;
 import util.ArgumentsCheck;
 
@@ -44,7 +41,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
 
     @Override
     public Void visit(FuncDefinition ast, Void param) {
-        cg.functionLabel(ast.name);
+        cg.label(ast.name);
         ast.getType().accept(this, null);
 
         if (!ast.vars.isEmpty()) {
@@ -105,6 +102,48 @@ public class ExecuteCGVisitor extends AbstractCGVisitor {
     public Void visit(Write ast, Void param) {
         ast.expression.accept(valueCGVisitor, null);
         cg.out(ast.expression.getType());
+
+        return null;
+    }
+
+    @Override
+    public Void visit(While ast, Void param) {
+        String conditionLabel = cg.nextLabel(),
+        exitLabel = cg.nextLabel();
+
+        cg.label(conditionLabel);
+
+        ast.condition.accept(valueCGVisitor, null);
+        cg.jz(exitLabel);
+
+        ast.body.forEach(stmt -> stmt.accept(this, null));
+        cg.jmp(conditionLabel);
+
+        cg.label(exitLabel);
+
+        return null;
+    }
+
+    @Override
+    public Void visit(IfElse ast, Void param) {
+        String elseLabel = cg.nextLabel(),
+        exitLabel = cg.nextLabel();
+
+        ast.condition.accept(valueCGVisitor, null);
+        if (ast.elseBody.isEmpty())
+            cg.jz(exitLabel);
+        else
+            cg.jz(elseLabel);
+
+        ast.ifBody.forEach(stmt -> stmt.accept(this, null));
+        cg.jmp(exitLabel);
+
+        if (!ast.elseBody.isEmpty()) {
+            cg.label(elseLabel);
+            ast.elseBody.forEach(stmt -> stmt.accept(this, null));
+        }
+
+        cg.label(exitLabel);
 
         return null;
     }

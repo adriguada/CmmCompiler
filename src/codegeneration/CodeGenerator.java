@@ -14,10 +14,16 @@ public class CodeGenerator implements AutoCloseable{
     private final PrintWriter out;
     private final String inputFile;
 
+    private int label = 1;
+
     public CodeGenerator(String inputFile, String outputFile)
             throws FileNotFoundException {
         this.out = new PrintWriter(outputFile);
         this.inputFile = inputFile;
+    }
+
+    public String nextLabel() {
+        return String.valueOf(label++);
     }
 
     public void convertTo(Type t1, Type t2) {
@@ -170,7 +176,15 @@ public class CodeGenerator implements AutoCloseable{
         out.println("\t\tout" + type.suffix());
     }
 
-    public void functionLabel(String name) {
+    public void jz(String jump) {
+        out.println("\t\tjz " + jump);
+    }
+
+    public void jmp(String jump) {
+        out.println("\t\tjmp " + jump);
+    }
+
+    public void label(String name) {
         out.println(name + ":");
     }
 
