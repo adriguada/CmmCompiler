@@ -1,4 +1,5 @@
 import ast.Program;
+import codegeneration.CGVisitorsFactory;
 import codegeneration.CodeGenerator;
 import codegeneration.ExecuteCGVisitor;
 import codegeneration.OffsetVisitor;
@@ -10,10 +11,6 @@ import parser.*;
 import org.antlr.v4.runtime.*;
 import semantic.IdentificationVisitor;
 import semantic.TypeCheckingVisitor;
-
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.UUID;
 
 public class Main {
 	
@@ -56,7 +53,7 @@ public class Main {
 			String outputFile = args[1];
 
 			try (CodeGenerator cg = new CodeGenerator(inputFile, outputFile)) {
-				ExecuteCGVisitor executeCGVisitor = new ExecuteCGVisitor(cg);
+				ExecuteCGVisitor executeCGVisitor = CGVisitorsFactory.visitorForExecuteCG(cg);
 				ast.accept(executeCGVisitor, null);
 			} catch (Exception e) {
 				System.err.println(e.getMessage());

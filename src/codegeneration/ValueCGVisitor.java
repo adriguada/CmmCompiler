@@ -3,17 +3,27 @@ package codegeneration;
 import ast.expressions.*;
 import ast.types.IntType;
 import ast.types.Type;
-import util.ArgumentsCheck;
 
 public class ValueCGVisitor extends AbstractCGVisitor {
 
-    private final CodeGenerator cg;
-    private final AddressCGVisitor addressCGVisitor;
+    private CodeGenerator cg;
+    private AddressCGVisitor addressCGVisitor;
 
-    public ValueCGVisitor(CodeGenerator cg) {
-        ArgumentsCheck.isNotNull(cg);
+    private static ValueCGVisitor instance;
+
+    public static ValueCGVisitor getInstance() {
+        if (instance == null) {
+            instance = new ValueCGVisitor();
+        }
+        return instance;
+    }
+
+    public void setCg(CodeGenerator cg) {
         this.cg = cg;
-        this.addressCGVisitor = new AddressCGVisitor(cg);
+    }
+
+    public void setAddressCGVisitor(AddressCGVisitor addressCGVisitor) {
+        this.addressCGVisitor = addressCGVisitor;
     }
 
     @Override

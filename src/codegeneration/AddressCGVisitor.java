@@ -6,17 +6,26 @@ import ast.expressions.Indexing;
 import ast.expressions.Variable;
 import ast.types.IntType;
 import ast.types.RecordType;
-import util.ArgumentsCheck;
 
 public class AddressCGVisitor extends AbstractCGVisitor {
 
-    private final CodeGenerator cg;
-    private final ValueCGVisitor valueCGVisitor;
+    private CodeGenerator cg;
+    private ValueCGVisitor valueCGVisitor;
 
-    public AddressCGVisitor(CodeGenerator cg) {
-        ArgumentsCheck.isNotNull(cg);
+    private static AddressCGVisitor instance;
+
+    public static AddressCGVisitor getInstance() {
+        if (instance == null)
+            instance = new AddressCGVisitor();
+        return instance;
+    }
+
+    public void setValueCGVisitor(ValueCGVisitor valueCGVisitor) {
+        this.valueCGVisitor = valueCGVisitor;
+    }
+
+    public void setCg(CodeGenerator cg) {
         this.cg = cg;
-        this.valueCGVisitor = new ValueCGVisitor(cg);
     }
 
     @Override

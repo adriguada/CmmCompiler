@@ -6,19 +6,31 @@ import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
 import ast.statements.*;
 import ast.types.FunctionType;
-import util.ArgumentsCheck;
 
 public class ExecuteCGVisitor extends AbstractCGVisitor {
 
-    private final CodeGenerator cg;
-    private final AddressCGVisitor addressCGVisitor;
-    private final ValueCGVisitor valueCGVisitor;
+    private CodeGenerator cg;
+    private AddressCGVisitor addressCGVisitor;
+    private ValueCGVisitor valueCGVisitor;
 
-    public ExecuteCGVisitor(CodeGenerator cg) {
-        ArgumentsCheck.isNotNull(cg);
+    private static ExecuteCGVisitor instance;
+
+    public static ExecuteCGVisitor getInstance() {
+        if (instance == null)
+            instance = new ExecuteCGVisitor();
+        return instance;
+    }
+
+    public void setValueCGVisitor(ValueCGVisitor valueCGVisitor) {
+        this.valueCGVisitor = valueCGVisitor;
+    }
+
+    public void setAddressCGVisitor(AddressCGVisitor addressCGVisitor) {
+        this.addressCGVisitor = addressCGVisitor;
+    }
+
+    public void setCg(CodeGenerator cg) {
         this.cg = cg;
-        this.addressCGVisitor = new AddressCGVisitor(cg);
-        this.valueCGVisitor = new ValueCGVisitor(cg);
     }
 
     @Override
