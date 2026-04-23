@@ -230,7 +230,7 @@ public class CodeGenerator implements AutoCloseable{
     }
 
     public void printStatement(Statement s) {
-        out.println("\t\t# " + s);
+        out.println("\t\t' * " + s);
     }
 
     @Override
