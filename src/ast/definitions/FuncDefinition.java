@@ -43,12 +43,12 @@ public class FuncDefinition extends AbstractDef implements Definition {
 
         sb.append("{\n");
         for (VarDefinition var : vars)
-            sb.append(var).append("\n");
+            sb.append("\t").append(var).append("\n");
 
         sb.append("\n");
 
         for (Statement stmt : stmts)
-            sb.append(stmt).append("\n");
+            sb.append("\t").append(stmt).append("\n");
 
         sb.append("}");
 
