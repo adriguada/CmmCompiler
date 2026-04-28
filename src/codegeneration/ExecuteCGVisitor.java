@@ -70,7 +70,9 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<CgDTO, Void> {
         int bytesReturn = ((FunctionType) ast.type).returnType.numberOfBytes();
         int bytesParams = 0;
         if (!((FunctionType) ast.type).params.isEmpty())
-            bytesParams = ((FunctionType) ast.type).params.getFirst().offset - 4;
+            bytesParams = ((FunctionType) ast.type).params.getFirst().offset
+                    + ((FunctionType) ast.type).params.getFirst().getType().numberOfBytes()
+                    - 4;
 
         dto = new CgDTO(bytesReturn,
                 bytesLocals,

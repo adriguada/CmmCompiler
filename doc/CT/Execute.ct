@@ -66,8 +66,8 @@ execute[[ FuncDefinition: definition -> type ID varDefinition* statement* ]] =
                 int bytesReturn = type.returnType.numberOfBytes()
 
                 int bytesParams = 0
-                if (type.getParams().size() > 0)
-                    bytesParams = type.getParams().get(0).offset - 4
+                if (type.params.size() > 0)
+                    bytesParams = type.params.get(0).offset + type.params.get(0).getType().numberOfBytes() - 4
 
                 statement*.forEach(stmt -> execute[[ stmt ]](bytesReturn, bytesLocals, bytesParams, type.returnType))
                 if (type.returnType instanceof VoidType)

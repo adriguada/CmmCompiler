@@ -1,0 +1,16 @@
+
+// var definition and assignment in one line
+int a = 0;
+
+// pass by reference
+f(a);
+
+// compound assignments
+a += 1
+a -= 2
+a *= 3
+a /= 2
+
+// Strings support
+char[] s = "abc";
+write s;
