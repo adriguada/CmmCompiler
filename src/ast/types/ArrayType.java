@@ -18,14 +18,11 @@ public class ArrayType extends AbstractType {
     }
 
     public static ArrayType create(Type of, Expression size) {
-
-        // TODO esto funciona para vectores de 2 dimensiones, pero no para vectores de más de 2
-
         if (of instanceof ArrayType) {
-            Expression sizeExpr = ((ArrayType) of).size;
-            ((ArrayType) of).size = size;
-            return new ArrayType(of, sizeExpr);
-
+            Expression prevSize = ((ArrayType) of).size;
+            return new ArrayType(
+                    create(((ArrayType) of).of, size),
+                    prevSize);
         }
 
         return new ArrayType(of, size);

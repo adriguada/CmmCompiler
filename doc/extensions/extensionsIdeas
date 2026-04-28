@@ -14,3 +14,17 @@ a /= 2
 // Strings support
 char[] s = "abc";
 write s;
+
+// Make sure there is a return statement in function
+
+int f() {
+    if (cond1) {
+        return a;
+    } else {
+        if (cond2) {
+            return b;
+        } else {
+            return c;
+        }
+    }
+}
