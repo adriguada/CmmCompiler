@@ -38,15 +38,13 @@ public class SymbolTable {
     }
 
     public Definition find(String id) {
-        Definition searching = null;
-        for (Map<String,Definition> scopeSt : table) {
+        for (int i = table.size() - 1; i >= 0; i--) {
+            Map<String, Definition> scopeSt = table.get(i);
             if (scopeSt.containsKey(id)) {
-                searching = scopeSt.get(id);
-                break;
+                return scopeSt.get(id);
             }
         }
-
-        return searching;
+        return null;
     }
 
     public Definition findInCurrentScope(String id) {
