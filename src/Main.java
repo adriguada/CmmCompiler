@@ -1,5 +1,5 @@
 import ast.Program;
-import codegeneration.CGVisitorsFactory;
+import codegeneration.util.CGVisitorsFactory;
 import codegeneration.CodeGenerator;
 import codegeneration.ExecuteCGVisitor;
 import codegeneration.OffsetVisitor;

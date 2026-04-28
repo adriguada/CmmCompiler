@@ -1,7 +1,13 @@
-package codegeneration;
+package codegeneration.util;
+
+import codegeneration.AddressCGVisitor;
+import codegeneration.CodeGenerator;
+import codegeneration.ExecuteCGVisitor;
+import codegeneration.ValueCGVisitor;
 
 public class CGVisitorsFactory {
-    public static ExecuteCGVisitor visitorForExecuteCG(CodeGenerator codeGenerator) {
+    public static ExecuteCGVisitor visitorForExecuteCG(
+            CodeGenerator codeGenerator) {
         ExecuteCGVisitor executeCGVisitor = ExecuteCGVisitor.getInstance();
         ValueCGVisitor valueCGVisitor = visitorForValueCG(codeGenerator);
         AddressCGVisitor addressCGVisitor = visitorForAddressCG(codeGenerator);

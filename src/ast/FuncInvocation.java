@@ -40,7 +40,8 @@ public class FuncInvocation extends AbstractExpression
         for (int i = 0; i < params.size()-1; i++) {
             sb.append(params.get(i)).append(", ");
         }
-        sb.append(params.getLast());
+        if (!params.isEmpty())
+            sb.append(params.getLast());
         sb.append(")");
 
         return sb.toString();

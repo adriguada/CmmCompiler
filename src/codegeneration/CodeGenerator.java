@@ -9,7 +9,7 @@ import ast.types.Type;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
-public class CodeGenerator implements AutoCloseable{
+public class CodeGenerator implements AutoCloseable {
 
     private final PrintWriter out;
     private final String inputFile;
@@ -23,7 +23,7 @@ public class CodeGenerator implements AutoCloseable{
     }
 
     public String nextLabel() {
-        return String.valueOf(label++);
+        return "label" + label++;
     }
 
     public void convertTo(Type t1, Type t2) {
@@ -202,6 +202,10 @@ public class CodeGenerator implements AutoCloseable{
 
     public void halt() {
         out.println("halt\n");
+    }
+
+    public void pop(Type type) {
+        out.println("pop" + type.suffix());
     }
 
     public void printVarDefinition(VarDefinition vd) {

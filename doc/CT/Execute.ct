@@ -58,10 +58,10 @@ execute[[ FuncDefinition: definition -> type ID varDefinition* statement* ]] =
                 varDefinition*.forEach(vd -> execute[[ vd ]])
 
                 int bytesLocals = 0
-                if (varDefinition*.size() > 0)
+                if (varDefinition*.size() > 0) {
                     bytesLocals = -varDefinition*.get(varDefinition*.size()-1).offset
-
-                <enter > bytesLocals
+                    <enter > bytesLocals
+                }
 
                 int bytesReturn = type.returnType.numberOfBytes()
 

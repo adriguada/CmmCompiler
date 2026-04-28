@@ -9,189 +9,189 @@ import ast.statements.*;
 import ast.types.*;
 import semantic.Visitor;
 
-public abstract class AbstractCGVisitor implements Visitor<Void, Void> {
+public abstract class AbstractCGVisitor<TP, TR> implements Visitor<TP, TR> {
     @Override
-    public Void visit(Program ast, Void param) {
+    public TR visit(Program ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(VarDefinition ast, Void param) {
+    public TR visit(VarDefinition ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(FuncDefinition ast, Void param) {
+    public TR visit(FuncDefinition ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Arithmetic ast, Void param) {
+    public TR visit(Arithmetic ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Cast ast, Void param) {
+    public TR visit(Cast ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(CharLiteral ast, Void param) {
+    public TR visit(CharLiteral ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Comparison ast, Void param) {
+    public TR visit(Comparison ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(DoubleLiteral ast, Void param) {
+    public TR visit(DoubleLiteral ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(FieldAccess ast, Void param) {
+    public TR visit(FieldAccess ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Indexing ast, Void param) {
+    public TR visit(Indexing ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(IntLiteral ast, Void param) {
+    public TR visit(IntLiteral ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Logical ast, Void param) {
+    public TR visit(Logical ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Negation ast, Void param) {
+    public TR visit(Negation ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(UnaryMinus ast, Void param) {
+    public TR visit(UnaryMinus ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Variable ast, Void param) {
+    public TR visit(Variable ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Assignment ast, Void param) {
+    public TR visit(Assignment ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(IfElse ast, Void param) {
+    public TR visit(IfElse ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Read ast, Void param) {
+    public TR visit(Read ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Return ast, Void param) {
+    public TR visit(Return ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(While ast, Void param) {
+    public TR visit(While ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(Write ast, Void param) {
+    public TR visit(Write ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(FuncInvocation ast, Void param) {
+    public TR visit(FuncInvocation ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(ArrayType ast, Void param) {
+    public TR visit(ArrayType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(CharType ast, Void param) {
+    public TR visit(CharType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(DoubleType ast, Void param) {
+    public TR visit(DoubleType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(ErrorType ast, Void param) {
+    public TR visit(ErrorType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(FunctionType ast, Void param) {
+    public TR visit(FunctionType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(IntType ast, Void param) {
+    public TR visit(IntType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(RecordType ast, Void param) {
+    public TR visit(RecordType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(RecordField ast, Void param) {
+    public TR visit(RecordField ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
-    public Void visit(VoidType ast, Void param) {
+    public TR visit(VoidType ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");
     }

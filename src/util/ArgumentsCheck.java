@@ -10,6 +10,12 @@ public class ArgumentsCheck {
         }
     }
 
+    public static void isTrue(boolean b) {
+        if (!b) {
+            throw new IllegalArgumentException("Argument is not true");
+        }
+    }
+
     public static void isNotEmpty(List<?> list) {
         if (list == null) {
             throw new IllegalArgumentException("Argument is null");

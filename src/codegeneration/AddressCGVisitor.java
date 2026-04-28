@@ -7,7 +7,7 @@ import ast.expressions.Variable;
 import ast.types.IntType;
 import ast.types.RecordType;
 
-public class AddressCGVisitor extends AbstractCGVisitor {
+public class AddressCGVisitor extends AbstractCGVisitor<Void, Void> {
 
     private CodeGenerator cg;
     private ValueCGVisitor valueCGVisitor;

@@ -1,10 +1,15 @@
 package codegeneration;
 
+import ast.FuncInvocation;
+import ast.definitions.VarDefinition;
 import ast.expressions.*;
+import ast.types.FunctionType;
 import ast.types.IntType;
 import ast.types.Type;
 
-public class ValueCGVisitor extends AbstractCGVisitor {
+import java.util.List;
+
+public class ValueCGVisitor extends AbstractCGVisitor<Void, Void> {
 
     private CodeGenerator cg;
     private AddressCGVisitor addressCGVisitor;
@@ -79,6 +84,39 @@ public class ValueCGVisitor extends AbstractCGVisitor {
     }
 
     @Override
+    public Void visit(FieldAccess exp, Void param) {
+        exp.accept(addressCGVisitor, null);
+        cg.load(exp.getType());
+
+        return null;
+    }
+
+    @Override
+    public Void visit(FuncInvocation exp, Void param) {
+        List<VarDefinition> funcParams = ((FunctionType) exp.name.type).params;
+
+        for (int i = 0; i < funcParams.size(); i++) {
+            exp.params.get(i).accept(this, null);
+
+            if (!exp.params.get(i).getType()
+                    .equals(funcParams.get(i).getType()))
+                cg.convertTo(exp.params.get(i).getType(), funcParams.get(i).getType());
+        }
+
+        cg.call(exp.name.name);
+
+        return null;
+    }
+
+    @Override
+    public Void visit(Indexing exp, Void param) {
+        exp.accept(addressCGVisitor, null);
+        cg.load(exp.getType());
+
+        return null;
+    }
+
+    @Override
     public Void visit(IntLiteral exp, Void param) {
         cg.pushi(exp.value);
 
@@ -129,19 +167,4 @@ public class ValueCGVisitor extends AbstractCGVisitor {
         return null;
     }
 
-    @Override
-    public Void visit(Indexing exp, Void param) {
-        exp.accept(addressCGVisitor, null);
-        cg.load(exp.getType());
-
-        return null;
-    }
-
-    @Override
-    public Void visit(FieldAccess exp, Void param) {
-        exp.accept(addressCGVisitor, null);
-        cg.load(exp.getType());
-
-        return null;
-    }
 }
