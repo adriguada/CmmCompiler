@@ -9,17 +9,24 @@ grammar Cmm;
 }
 
 program returns [Program ast]
-        locals [List<VarDefinition> params = new ArrayList<>(),
-                List<Statement> stmts = new ArrayList<>(),
-                List<VarDefinition> vars = new ArrayList<>(),
-                List<Definition> defs = new ArrayList<>()]:
+        locals [List<Definition> defs = new ArrayList<>()]:
 
          (def=definitions {$defs.addAll($def.ast); } )*
-         'void' id=MAIN '(' (bi1=builtin id1=ID { $params.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $bi1.ast, $id1.text)); }
-         (',' bi2=builtin id2=ID { $params.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $bi2.ast, $id2.text)); } )*)? ')'
-         '{'(vd=varDefinitions { $vars.addAll($vd.ast); } | st=statements { $stmts.addAll($st.ast); } )* '}' EOF
-         { $ast = new Program(new FuncDefinition($id.getLine(), $id.getCharPositionInLine()+1, new VoidType(), $id.text, $params, $stmts, $vars), $defs); }
+         main
+         EOF
+         { $ast = new Program($main.ast, $defs); }
        ;
+
+main returns [FuncDefinition ast]
+            locals [List<VarDefinition> params = new ArrayList<>(),
+                    List<Statement> stmts = new ArrayList<>(),
+                    List<VarDefinition> vars = new ArrayList<>()]:
+
+             'void' id='main' '(' (bi1=builtin id1=ID { $params.add(new VarDefinition($id1.getLine(), $id1.getCharPositionInLine()+1, $bi1.ast, $id1.text)); }
+             (',' bi2=builtin id2=ID { $params.add(new VarDefinition($id2.getLine(), $id2.getCharPositionInLine()+1, $bi2.ast, $id2.text)); } )*)? ')'
+             '{'(vd=varDefinitions { $vars.addAll($vd.ast); } | st=statements { $stmts.addAll($st.ast); } )* '}'
+             { $ast = new FuncDefinition($id.getLine(), $id.getCharPositionInLine()+1, new VoidType(), $id.text, $params, $stmts, $vars); }
+           ;
 
 definitions returns [List<Definition> ast = new ArrayList<>()]
            locals [List<VarDefinition> params = new ArrayList<>(),
@@ -120,9 +127,6 @@ block returns [List<Statement> ast = new ArrayList<>()]:
        statements { $ast.addAll($statements.ast); }
      | '{' (statements { $ast.addAll($statements.ast); } )* '}'
      ;
-
-MAIN: 'main'
-    ;
 
 ID: '_' (DIGIT | LETTER | '_')* (DIGIT | LETTER)+
           | LETTER (DIGIT | LETTER | '_')*
