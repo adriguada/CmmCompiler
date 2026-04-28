@@ -145,7 +145,11 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<CgDTO, Void> {
         ast.condition.accept(valueCGVisitor, null);
         cg.jz(exitLabel);
 
-        ast.body.forEach(stmt -> stmt.accept(this, dto));
+        for (Statement stmt : ast.body) {
+            cg.printLine(stmt.getLine());
+            cg.printStatement(stmt);
+            stmt.accept(this, dto);
+        }
         cg.jmp(conditionLabel);
 
         cg.label(exitLabel);
@@ -164,12 +168,21 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<CgDTO, Void> {
         else
             cg.jz(elseLabel);
 
-        ast.ifBody.forEach(stmt -> stmt.accept(this, dto));
+        for (Statement stmt : ast.ifBody) {
+            cg.printLine(stmt.getLine());
+            cg.printStatement(stmt);
+            stmt.accept(this, dto);
+        }
+
         cg.jmp(exitLabel);
 
         if (!ast.elseBody.isEmpty()) {
             cg.label(elseLabel);
-            ast.elseBody.forEach(stmt -> stmt.accept(this, dto));
+            for (Statement stmt : ast.elseBody) {
+                cg.printLine(stmt.getLine());
+                cg.printStatement(stmt);
+                stmt.accept(this, dto);
+            }
         }
 
         cg.label(exitLabel);
