@@ -38,7 +38,7 @@ public class SymbolTable {
     }
 
     public Definition find(String id) {
-        for (int i = table.size() - 1; i >= 0; i--) {
+        for (int i = scope; i >= 0; i--) {
             Map<String, Definition> scopeSt = table.get(i);
             if (scopeSt.containsKey(id)) {
                 return scopeSt.get(id);
