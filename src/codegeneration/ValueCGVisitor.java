@@ -97,10 +97,7 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void, Void> {
 
         for (int i = 0; i < funcParams.size(); i++) {
             exp.params.get(i).accept(this, null);
-
-            if (!exp.params.get(i).getType()
-                    .equals(funcParams.get(i).getType()))
-                cg.convertTo(exp.params.get(i).getType(), funcParams.get(i).getType());
+            cg.convertTo(exp.params.get(i).getType(), funcParams.get(i).getType());
         }
 
         cg.call(exp.name.name);
