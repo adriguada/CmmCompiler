@@ -40,14 +40,14 @@ R:
     (7) expression1.type = expression2.type.negation();
     (8) expression1.type = expression2.type.minus();
     (9) expression.type = expression.definition.getType();
-    (10) expression1.type = expression2.type.parenthesis(expression3*.stream().map(exp -> exp.type).toList());
+    (10) expression1.type = expression2.type.parenthesis(expression3*);
     (11) expression.type = IntType.getInstance();
     (12) expression.type = CharType.getInstance();
     (13) expression.type = DoubleType.getInstance();
 
     // Statements
     (14) expression2.type.assignableTo(expression1.type);
-    (15) expression1.type.parenthesis(expression2*.stream().map(exp -> exp.type).toList());
+    (15) expression1.type.parenthesis(expression2*);
     (16) expressions.type.mustBeCondition();
          statement1*.forEach(stmt -> stmt.returnType = statement.returnType);
          statement2*.forEach(stmt -> stmt.returnType = statement.returnType);
