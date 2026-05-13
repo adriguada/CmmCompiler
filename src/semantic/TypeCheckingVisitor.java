@@ -157,6 +157,22 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
     }
 
     @Override
+    public Void visit(CompAssignment assignment, Type arg) {
+        assignment.left.accept(this, null);
+        assignment.right.accept(this, null);
+
+        if (!assignment.left.getLvalue()) {
+            new ErrorType(assignment.left.getLine(), assignment.left.getColumn(),
+                    ("Expression " + assignment.left.getClass().getSimpleName() +
+                            " cannot be on the left side of compound assignment"));
+        }
+
+        assignment.right.getType().compoundAssignableTo(assignment.left.getType(), assignment);
+
+        return null;
+    }
+
+    @Override
     public Void visit(IfElse ifElse, Type returnType) {
         ifElse.condition.accept(this, null);
         ifElse.ifBody.forEach(stmt -> stmt.accept(this, returnType));

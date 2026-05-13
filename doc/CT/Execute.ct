@@ -88,10 +88,39 @@ execute[[ Write: statement -> expression ]] =
                 value[[ expression ]]
                 <out> expression.type.suffix()
 
-execute[[ Assignment: statement -> expression1 expression2 ]]
+execute[[ Assignment: statement -> expression1 expression2 ]] =
                 address[[ expression1 ]]
                 value[[ expression2 ]]
 
                 expression2.type.convertTo(expression1.type)
+
+                <store> expression1.type.suffix()
+
+execute[[ CompoundAssignment: statement -> expression1 expression2 ]] =
+                address[[ expression1 ]]
+
+                value[[ expression1 ]]
+                value[[ expression2 ]]
+                expression2.type.convertTo(expression1.type)
+
+                switch (statement.operator) {
+                    case "+":
+                        <add> expression1.type.suffix()
+                        break;
+                    case "-":
+                        <sub> expression1.type.suffix()
+                        break;
+                    case "/":
+                        <div> expression1.type.suffix()
+                        break;
+                    case "*":
+                        <mul> expression1.type.suffix()
+                        break;
+                    case "%":
+                        <mod> expression1.type.suffix()
+                        break;
+                    default:
+                        assert false: "Wrong compound assignment operator.";
+                }
 
                 <store> expression1.type.suffix()

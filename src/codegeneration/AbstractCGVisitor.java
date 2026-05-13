@@ -107,6 +107,12 @@ public abstract class AbstractCGVisitor<TP, TR> implements Visitor<TP, TR> {
     }
 
     @Override
+    public TR visit(CompAssignment ast, TP param) {
+        assert false: "Unsupported operation";
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @Override
     public TR visit(IfElse ast, TP param) {
         assert false: "Unsupported operation";
         throw new UnsupportedOperationException("Not supported yet.");

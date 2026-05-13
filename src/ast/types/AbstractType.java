@@ -2,6 +2,7 @@ package ast.types;
 
 import ast.FuncInvocation;
 import ast.expressions.*;
+import ast.statements.CompAssignment;
 import ast.statements.Statement;
 
 import java.util.List;
@@ -92,6 +93,29 @@ public abstract class AbstractType implements Type {
             new ErrorType(statement.getLine(), statement.getColumn(),
                     "Right hand expression must be a subtype of "
                             + type + ", but is " + this);
+    }
+
+    @Override
+    public void compoundAssignableTo(Type type, CompAssignment statement) {
+        if (type instanceof ErrorType) return;
+
+        if (!isBuiltIn()) {
+            new ErrorType(statement.getLine(),
+                    statement.getColumn(),
+                    "Right hand expression must be a built-in type, " +
+                            "but is " + this);
+
+        } else {
+            Type arithmeticType = arithmetic(type, new Arithmetic(0, 0,
+                    statement.left,
+                    statement.operator,
+                    statement.right));
+
+            if (!arithmeticType.promotesTo(type))
+                new ErrorType(statement.getLine(), statement.getColumn(),
+                        "Result type of operation must be a subtype of "
+                                + type + ", but is " + arithmeticType);
+        }
     }
 
     @Override

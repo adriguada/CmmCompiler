@@ -3,6 +3,7 @@ package ast.types;
 import ast.ASTNode;
 import ast.FuncInvocation;
 import ast.expressions.*;
+import ast.statements.CompAssignment;
 import ast.statements.Statement;
 
 import java.util.List;
@@ -20,6 +21,7 @@ public interface Type extends ASTNode {
     Type parenthesis(List<Expression> params, FuncInvocation ast);
 
     void assignableTo(Type type, Statement statement);
+    void compoundAssignableTo(Type type, CompAssignment statement);
     void mustBeCondition(Expression expression);
     void readable(Expression expression);
     void writeable(Expression expression);

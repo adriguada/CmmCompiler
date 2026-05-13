@@ -32,6 +32,7 @@ public interface Visitor<TP, TR> {
 
     // Statements
     TR visit(Assignment ast, TP param);
+    TR visit(CompAssignment ast, TP param);
     TR visit(IfElse ast, TP param);
     TR visit(Read ast, TP param);
     TR visit(Return ast, TP param);

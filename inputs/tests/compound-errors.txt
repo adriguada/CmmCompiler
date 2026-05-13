@@ -1,0 +1,21 @@
+void main() {
+    int a;
+    char b;
+    double c;
+
+    a = 0;
+    b = 'a';
+    c = 1.0;
+
+    a += 1;
+    a += '1';
+
+    a += 1.1; // error
+    b += 'a'; // error
+
+    c += 'a';
+    c += 1;
+    c += 1.1;
+
+    write a, '\n', b, '\n', c;
+}

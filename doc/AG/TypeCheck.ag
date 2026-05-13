@@ -22,9 +22,10 @@ P:
     (18) Return:            statement -> expression
     (19) While:             statement -> expression statement*
     (20) Write:             statement -> expression
+    (21) CompAssignment:    statement -> expression1 expression2
 
     // Definitions
-    (21) FuncDefinition:    definition1 -> type ID definition2* statement*
+    (22) FuncDefinition:    definition1 -> type ID definition2* statement*
 
 A:
     {    expression.type, (i) statement.returnType    }
@@ -56,6 +57,7 @@ R:
     (19) expression.type.mustBeCondition();
          statement*.forEach(stmt -> stmt.returnType = statement.returnType);
     (20) expressions.type.writeable();
+    (21) expression2.type.compoundAssignableTo(expression1.type);
 
     // Definitions
-    (21) statement*.forEach(stmt -> stmt.returnType = type);
+    (22) statement*.forEach(stmt -> stmt.returnType = type);

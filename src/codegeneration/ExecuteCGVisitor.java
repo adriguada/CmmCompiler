@@ -121,6 +121,21 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<CgDTO, Void> {
     }
 
     @Override
+    public Void visit(CompAssignment ast, CgDTO dto) {
+        ast.left.accept(addressCGVisitor, null);
+
+        ast.left.accept(valueCGVisitor, null);
+        ast.right.accept(valueCGVisitor, null);
+        cg.convertTo(ast.right.getType(), ast.left.getType());
+
+        cg.arithmetic(ast.operator, ast.left.getType());
+
+        cg.store(ast.left.getType());
+
+        return null;
+    }
+
+    @Override
     public Void visit(Read ast, CgDTO dto) {
         ast.expression.accept(addressCGVisitor, null);
         cg.in(ast.expression.getType());

@@ -4,6 +4,7 @@ P:
     (3) FieldAccess:    expression1 -> expression2 ID
     (4) Indexing:       expression1 -> expression2 expression3
     (5) Variable:       expression -> ID
+    (6) CompAssign:     statement -> expression1 expression2
     ...
     (x) rest of expressions
 
@@ -24,6 +25,10 @@ R:
     (4) expression1.setLValue(true);
 
     (5) expression.setLValue(true);
+
+    (6) if (!expression1.getLvalue())
+            new ErrorType(expression1.getLine(), expression1.getColumn(),
+                ("Expression " + expression1.getClass().getSimpleName() + " cannot be on the left side of assignment"));
 
     ...
 

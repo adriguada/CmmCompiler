@@ -1,0 +1,23 @@
+void main() {
+    int a;
+    char b;
+    double c;
+
+    a = 0;
+    a += 1;
+    write 1, '\n';
+    write a, '\n';
+
+    a -= 1;
+    write 0, '\n';
+    write a, '\n';
+
+    a += 2;
+    a *= 3;
+    write 6, '\n';
+    write a, '\n';
+
+    a /= 2;
+    write 3, '\n';
+    write a, '\n';
+}

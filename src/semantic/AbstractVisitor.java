@@ -117,6 +117,13 @@ public abstract class AbstractVisitor<TP,TR> implements Visitor<TP,TR> {
     }
 
     @Override
+    public TR visit(CompAssignment compAssignment, TP param) {
+        compAssignment.left.accept(this, param);
+        compAssignment.right.accept(this, param);
+        return null;
+    }
+
+    @Override
     public TR visit(IfElse ifElse, TP param) {
         ifElse.condition.accept(this, param);
         ifElse.ifBody.forEach(stmt -> stmt.accept(this, param));
