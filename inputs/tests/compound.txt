@@ -20,4 +20,16 @@ void main() {
     a /= 2;
     write 3, '\n';
     write a, '\n';
+
+    write 'l', 'o', 'g', 'i', 'c', 'a', 'l', '\n';
+    int left;
+    left = 1;
+    int right;
+    right = 0;
+
+    left |= right;
+    write left, '\n';
+
+    left &= right;
+    write right, '\n';
 }

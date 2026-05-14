@@ -119,6 +119,15 @@ execute[[ CompoundAssignment: statement -> expression1 expression2 ]] =
                     case "%":
                         <mod> expression1.type.suffix()
                         break;
+                    case "|":
+                        <or>
+                        IntType.getInstance().convertTo(expression1.type)
+                        break;
+                    case "&":
+                        <and>
+                        IntType.getInstance().convertTo(expression1.type)
+                        break;
+
                     default:
                         assert false: "Wrong compound assignment operator.";
                 }

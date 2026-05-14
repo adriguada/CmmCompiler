@@ -95,7 +95,7 @@ statements returns [List<Statement> ast = new ArrayList<>()]:
          | stmt='if' '(' e1=expression ')' b1=block    { $ast.add(new IfElse($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $b1.ast)); }
          | stmt='if' '(' e1=expression ')' b1=block 'else' b2=block    { $ast.add(new IfElse($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $b1.ast, $b2.ast)); }
          | e1=expression '=' e2=expression ';'    { $ast.add(new Assignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast)); }
-         | e1=expression op=('+'|'-'|'*'|'/'|'%') '=' e2=expression ';'    { $ast.add(new CompAssignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast)); }
+         | e1=expression op=('+'|'-'|'*'|'/'|'%'|'&'|'|') '=' e2=expression ';'    { $ast.add(new CompAssignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast)); }
          | funcInvocation ';'    { $ast.add($funcInvocation.ast); }
          ;
 

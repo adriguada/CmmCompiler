@@ -116,6 +116,20 @@ public class CodeGenerator implements AutoCloseable {
         }
     }
 
+    public void compound(String op, Type type) {
+        switch (op) {
+            case "+": case "-": case "*": case "/": case "%":
+                arithmetic(op, type);
+                break;
+            case "&": case "|":
+                logical(op.repeat(2));
+                convertTo(IntType.getInstance(), type);
+                break;
+            default:
+                assert false : "Unknown operator " + op;
+        }
+    }
+
     public void not() {
         out.println("\t\tnot");
     }

@@ -128,7 +128,7 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<CgDTO, Void> {
         ast.right.accept(valueCGVisitor, null);
         cg.convertTo(ast.right.getType(), ast.left.getType());
 
-        cg.arithmetic(ast.operator, ast.left.getType());
+        cg.compound(ast.operator, ast.left.getType());
 
         cg.store(ast.left.getType());
 

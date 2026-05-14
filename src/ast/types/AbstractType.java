@@ -97,25 +97,22 @@ public abstract class AbstractType implements Type {
 
     @Override
     public void compoundAssignableTo(Type type, CompAssignment statement) {
-        if (type instanceof ErrorType) return;
+        Type compoundType = null;
 
-        if (!isBuiltIn()) {
-            new ErrorType(statement.getLine(),
-                    statement.getColumn(),
-                    "Right hand expression must be a built-in type, " +
-                            "but is " + this);
-
-        } else {
-            Type arithmeticType = arithmetic(type, new Arithmetic(0, 0,
-                    statement.left,
-                    statement.operator,
-                    statement.right));
-
-            if (!arithmeticType.promotesTo(type))
-                new ErrorType(statement.getLine(), statement.getColumn(),
-                        "Result type of operation must be a subtype of "
-                                + type + ", but is " + arithmeticType);
+        switch (statement.operator) {
+            case "+": case "-": case "*": case "/": case "%":
+                compoundType = arithmetic(type, new Arithmetic(statement.getLine(), statement.getColumn(),
+                        statement.left, statement.operator, statement.right));
+                break;
+            case "&": case "|":
+                compoundType = logical(type, new Logical(statement.getLine(), statement.getColumn(),
+                        statement.left, statement.operator.repeat(2), statement.right));
+                break;
+            default:
+                assert false : "Unknown operator " + statement.operator;
         }
+
+        compoundType.assignableTo(type, statement);
     }
 
     @Override

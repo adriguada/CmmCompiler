@@ -28,8 +28,9 @@ public class CmmParser extends Parser {
 		T__9=10, T__10=11, T__11=12, T__12=13, T__13=14, T__14=15, T__15=16, T__16=17, 
 		T__17=18, T__18=19, T__19=20, T__20=21, T__21=22, T__22=23, T__23=24, 
 		T__24=25, T__25=26, T__26=27, T__27=28, T__28=29, T__29=30, T__30=31, 
-		T__31=32, T__32=33, T__33=34, T__34=35, T__35=36, ID=37, INT_CONSTANT=38, 
-		CHAR_CONSTANT=39, REAL_CONSTANT=40, WHITE_SPACE=41, LINE_COMMENT=42, BLOCK_COMMENT=43;
+		T__31=32, T__32=33, T__33=34, T__34=35, T__35=36, T__36=37, T__37=38, 
+		ID=39, INT_CONSTANT=40, CHAR_CONSTANT=41, REAL_CONSTANT=42, WHITE_SPACE=43, 
+		LINE_COMMENT=44, BLOCK_COMMENT=45;
 	public static final int
 		RULE_program = 0, RULE_main = 1, RULE_definitions = 2, RULE_varDefinitions = 3, 
 		RULE_type = 4, RULE_builtin = 5, RULE_statements = 6, RULE_expression = 7, 
@@ -47,8 +48,8 @@ public class CmmParser extends Parser {
 			null, "'void'", "'main'", "'('", "','", "')'", "'{'", "'}'", "';'", "'struct'", 
 			"'['", "']'", "'char'", "'int'", "'double'", "'return'", "'read'", "'write'", 
 			"'while'", "'if'", "'else'", "'='", "'+'", "'-'", "'*'", "'/'", "'%'", 
-			"'.'", "'>'", "'<'", "'=='", "'<='", "'>='", "'!='", "'||'", "'&&'", 
-			"'!'"
+			"'&'", "'|'", "'.'", "'>'", "'<'", "'=='", "'<='", "'>='", "'!='", "'||'", 
+			"'&&'", "'!'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -57,8 +58,8 @@ public class CmmParser extends Parser {
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
-			null, "ID", "INT_CONSTANT", "CHAR_CONSTANT", "REAL_CONSTANT", "WHITE_SPACE", 
-			"LINE_COMMENT", "BLOCK_COMMENT"
+			null, null, null, "ID", "INT_CONSTANT", "CHAR_CONSTANT", "REAL_CONSTANT", 
+			"WHITE_SPACE", "LINE_COMMENT", "BLOCK_COMMENT"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -269,7 +270,7 @@ public class CmmParser extends Parser {
 			setState(60);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2130313212424L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8521224548872L) != 0)) {
 				{
 				setState(58);
 				_errHandler.sync(this);
@@ -291,7 +292,7 @@ public class CmmParser extends Parser {
 				case T__17:
 				case T__18:
 				case T__22:
-				case T__35:
+				case T__37:
 				case ID:
 				case INT_CONSTANT:
 				case CHAR_CONSTANT:
@@ -450,7 +451,7 @@ public class CmmParser extends Parser {
 				setState(100);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2130313212424L) != 0)) {
+				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8521224548872L) != 0)) {
 					{
 					setState(98);
 					_errHandler.sync(this);
@@ -472,7 +473,7 @@ public class CmmParser extends Parser {
 					case T__17:
 					case T__18:
 					case T__22:
-					case T__35:
+					case T__37:
 					case ID:
 					case INT_CONSTANT:
 					case CHAR_CONSTANT:
@@ -992,7 +993,7 @@ public class CmmParser extends Parser {
 				setState(233);
 				((StatementsContext)_localctx).op = _input.LT(1);
 				_la = _input.LA(1);
-				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 130023424L) != 0)) ) {
+				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 532676608L) != 0)) ) {
 					((StatementsContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 				}
 				else {
@@ -1128,7 +1129,7 @@ public class CmmParser extends Parser {
 			case 5:
 				{
 				setState(264);
-				match(T__35);
+				match(T__37);
 				setState(265);
 				((ExpressionContext)_localctx).e1 = expression(5);
 				 ((ExpressionContext)_localctx).ast =  new Negation(((ExpressionContext)_localctx).e1.ast.getLine(), ((ExpressionContext)_localctx).e1.ast.getColumn(), ((ExpressionContext)_localctx).e1.ast); 
@@ -1231,7 +1232,7 @@ public class CmmParser extends Parser {
 						setState(289);
 						((ExpressionContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 16911433728L) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 67645734912L) != 0)) ) {
 							((ExpressionContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
@@ -1254,7 +1255,7 @@ public class CmmParser extends Parser {
 						setState(294);
 						((ExpressionContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
-						if ( !(_la==T__33 || _la==T__34) ) {
+						if ( !(_la==T__35 || _la==T__36) ) {
 							((ExpressionContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
@@ -1291,7 +1292,7 @@ public class CmmParser extends Parser {
 						setState(304);
 						if (!(precpred(_ctx, 11))) throw new FailedPredicateException(this, "precpred(_ctx, 11)");
 						setState(305);
-						match(T__26);
+						match(T__28);
 						setState(306);
 						((ExpressionContext)_localctx).ID = match(ID);
 						 ((ExpressionContext)_localctx).ast =  new FieldAccess(((ExpressionContext)_localctx).e1.ast.getLine(), ((ExpressionContext)_localctx).e1.ast.getColumn(), ((ExpressionContext)_localctx).e1.ast, (((ExpressionContext)_localctx).ID!=null?((ExpressionContext)_localctx).ID.getText():null)); 
@@ -1351,7 +1352,7 @@ public class CmmParser extends Parser {
 			setState(326);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2130312167432L) != 0)) {
+			if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8521223503880L) != 0)) {
 				{
 				setState(315);
 				((FuncInvocationContext)_localctx).e1 = expression(0);
@@ -1423,7 +1424,7 @@ public class CmmParser extends Parser {
 			case T__17:
 			case T__18:
 			case T__22:
-			case T__35:
+			case T__37:
 			case ID:
 			case INT_CONSTANT:
 			case CHAR_CONSTANT:
@@ -1443,7 +1444,7 @@ public class CmmParser extends Parser {
 				setState(340);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 2130313183240L) != 0)) {
+				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 8521224519688L) != 0)) {
 					{
 					{
 					setState(335);
@@ -1509,7 +1510,7 @@ public class CmmParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001+\u015b\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001-\u015b\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0002\t\u0007\t\u0001\u0000\u0001\u0000\u0001\u0000\u0005\u0000"+
@@ -1564,9 +1565,9 @@ public class CmmParser extends Parser {
 		"\t\b\u0003\b\u0147\b\b\u0001\b\u0001\b\u0001\b\u0001\t\u0001\t\u0001\t"+
 		"\u0001\t\u0001\t\u0001\t\u0001\t\u0005\t\u0153\b\t\n\t\f\t\u0156\t\t\u0001"+
 		"\t\u0003\t\u0159\b\t\u0001\t\u0000\u0002\b\u000e\n\u0000\u0002\u0004\u0006"+
-		"\b\n\f\u000e\u0010\u0012\u0000\u0005\u0001\u0000\u0016\u001a\u0001\u0000"+
-		"\u0018\u001a\u0001\u0000\u0016\u0017\u0001\u0000\u001c!\u0001\u0000\""+
-		"#\u017e\u0000\u0019\u0001\u0000\u0000\u0000\u0002 \u0001\u0000\u0000\u0000"+
+		"\b\n\f\u000e\u0010\u0012\u0000\u0005\u0001\u0000\u0016\u001c\u0001\u0000"+
+		"\u0018\u001a\u0001\u0000\u0016\u0017\u0001\u0000\u001e#\u0001\u0000$%"+
+		"\u017e\u0000\u0019\u0001\u0000\u0000\u0000\u0002 \u0001\u0000\u0000\u0000"+
 		"\u0004l\u0001\u0000\u0000\u0000\u0006n\u0001\u0000\u0000\u0000\b\u0095"+
 		"\u0001\u0000\u0000\u0000\n\u00a8\u0001\u0000\u0000\u0000\f\u00f3\u0001"+
 		"\u0000\u0000\u0000\u000e\u0114\u0001\u0000\u0000\u0000\u0010\u0139\u0001"+
@@ -1579,8 +1580,8 @@ public class CmmParser extends Parser {
 		"\u0005\u0000\u0000\u0001\u001e\u001f\u0006\u0000\uffff\uffff\u0000\u001f"+
 		"\u0001\u0001\u0000\u0000\u0000 !\u0005\u0001\u0000\u0000!\"\u0005\u0002"+
 		"\u0000\u0000\"0\u0005\u0003\u0000\u0000#$\u0003\n\u0005\u0000$%\u0005"+
-		"%\u0000\u0000%-\u0006\u0001\uffff\uffff\u0000&\'\u0005\u0004\u0000\u0000"+
-		"\'(\u0003\n\u0005\u0000()\u0005%\u0000\u0000)*\u0006\u0001\uffff\uffff"+
+		"\'\u0000\u0000%-\u0006\u0001\uffff\uffff\u0000&\'\u0005\u0004\u0000\u0000"+
+		"\'(\u0003\n\u0005\u0000()\u0005\'\u0000\u0000)*\u0006\u0001\uffff\uffff"+
 		"\u0000*,\u0001\u0000\u0000\u0000+&\u0001\u0000\u0000\u0000,/\u0001\u0000"+
 		"\u0000\u0000-+\u0001\u0000\u0000\u0000-.\u0001\u0000\u0000\u0000.1\u0001"+
 		"\u0000\u0000\u0000/-\u0001\u0000\u0000\u00000#\u0001\u0000\u0000\u0000"+
@@ -1594,10 +1595,10 @@ public class CmmParser extends Parser {
 		"\u0000A\u0003\u0001\u0000\u0000\u0000BC\u0003\b\u0004\u0000CD\u0006\u0002"+
 		"\uffff\uffff\u0000DH\u0001\u0000\u0000\u0000EF\u0005\u0001\u0000\u0000"+
 		"FH\u0006\u0002\uffff\uffff\u0000GB\u0001\u0000\u0000\u0000GE\u0001\u0000"+
-		"\u0000\u0000HI\u0001\u0000\u0000\u0000IJ\u0005%\u0000\u0000JX\u0005\u0003"+
-		"\u0000\u0000KL\u0003\n\u0005\u0000LM\u0005%\u0000\u0000MU\u0006\u0002"+
+		"\u0000\u0000HI\u0001\u0000\u0000\u0000IJ\u0005\'\u0000\u0000JX\u0005\u0003"+
+		"\u0000\u0000KL\u0003\n\u0005\u0000LM\u0005\'\u0000\u0000MU\u0006\u0002"+
 		"\uffff\uffff\u0000NO\u0005\u0004\u0000\u0000OP\u0003\n\u0005\u0000PQ\u0005"+
-		"%\u0000\u0000QR\u0006\u0002\uffff\uffff\u0000RT\u0001\u0000\u0000\u0000"+
+		"\'\u0000\u0000QR\u0006\u0002\uffff\uffff\u0000RT\u0001\u0000\u0000\u0000"+
 		"SN\u0001\u0000\u0000\u0000TW\u0001\u0000\u0000\u0000US\u0001\u0000\u0000"+
 		"\u0000UV\u0001\u0000\u0000\u0000VY\u0001\u0000\u0000\u0000WU\u0001\u0000"+
 		"\u0000\u0000XK\u0001\u0000\u0000\u0000XY\u0001\u0000\u0000\u0000YZ\u0001"+
@@ -1610,15 +1611,15 @@ public class CmmParser extends Parser {
 		"\u0000\u0000hm\u0006\u0002\uffff\uffff\u0000ij\u0003\u0006\u0003\u0000"+
 		"jk\u0006\u0002\uffff\uffff\u0000km\u0001\u0000\u0000\u0000lG\u0001\u0000"+
 		"\u0000\u0000li\u0001\u0000\u0000\u0000m\u0005\u0001\u0000\u0000\u0000"+
-		"no\u0003\b\u0004\u0000op\u0005%\u0000\u0000pv\u0006\u0003\uffff\uffff"+
-		"\u0000qr\u0005\u0004\u0000\u0000rs\u0005%\u0000\u0000su\u0006\u0003\uffff"+
+		"no\u0003\b\u0004\u0000op\u0005\'\u0000\u0000pv\u0006\u0003\uffff\uffff"+
+		"\u0000qr\u0005\u0004\u0000\u0000rs\u0005\'\u0000\u0000su\u0006\u0003\uffff"+
 		"\uffff\u0000tq\u0001\u0000\u0000\u0000ux\u0001\u0000\u0000\u0000vt\u0001"+
 		"\u0000\u0000\u0000vw\u0001\u0000\u0000\u0000wy\u0001\u0000\u0000\u0000"+
 		"xv\u0001\u0000\u0000\u0000yz\u0005\b\u0000\u0000z\u0007\u0001\u0000\u0000"+
 		"\u0000{|\u0006\u0004\uffff\uffff\u0000|}\u0005\t\u0000\u0000}\u008d\u0005"+
-		"\u0006\u0000\u0000~\u007f\u0003\b\u0004\u0000\u007f\u0080\u0005%\u0000"+
+		"\u0006\u0000\u0000~\u007f\u0003\b\u0004\u0000\u007f\u0080\u0005\'\u0000"+
 		"\u0000\u0080\u0086\u0006\u0004\uffff\uffff\u0000\u0081\u0082\u0005\u0004"+
-		"\u0000\u0000\u0082\u0083\u0005%\u0000\u0000\u0083\u0085\u0006\u0004\uffff"+
+		"\u0000\u0000\u0082\u0083\u0005\'\u0000\u0000\u0083\u0085\u0006\u0004\uffff"+
 		"\uffff\u0000\u0084\u0081\u0001\u0000\u0000\u0000\u0085\u0088\u0001\u0000"+
 		"\u0000\u0000\u0086\u0084\u0001\u0000\u0000\u0000\u0086\u0087\u0001\u0000"+
 		"\u0000\u0000\u0087\u0089\u0001\u0000\u0000\u0000\u0088\u0086\u0001\u0000"+
@@ -1693,12 +1694,12 @@ public class CmmParser extends Parser {
 		"\u0010\b\u0000\u0102\u0103\u0006\u0007\uffff\uffff\u0000\u0103\u0115\u0001"+
 		"\u0000\u0000\u0000\u0104\u0105\u0005\u0017\u0000\u0000\u0105\u0106\u0003"+
 		"\u000e\u0007\u0006\u0106\u0107\u0006\u0007\uffff\uffff\u0000\u0107\u0115"+
-		"\u0001\u0000\u0000\u0000\u0108\u0109\u0005$\u0000\u0000\u0109\u010a\u0003"+
+		"\u0001\u0000\u0000\u0000\u0108\u0109\u0005&\u0000\u0000\u0109\u010a\u0003"+
 		"\u000e\u0007\u0005\u010a\u010b\u0006\u0007\uffff\uffff\u0000\u010b\u0115"+
-		"\u0001\u0000\u0000\u0000\u010c\u010d\u0005%\u0000\u0000\u010d\u0115\u0006"+
-		"\u0007\uffff\uffff\u0000\u010e\u010f\u0005&\u0000\u0000\u010f\u0115\u0006"+
-		"\u0007\uffff\uffff\u0000\u0110\u0111\u0005(\u0000\u0000\u0111\u0115\u0006"+
-		"\u0007\uffff\uffff\u0000\u0112\u0113\u0005\'\u0000\u0000\u0113\u0115\u0006"+
+		"\u0001\u0000\u0000\u0000\u010c\u010d\u0005\'\u0000\u0000\u010d\u0115\u0006"+
+		"\u0007\uffff\uffff\u0000\u010e\u010f\u0005(\u0000\u0000\u010f\u0115\u0006"+
+		"\u0007\uffff\uffff\u0000\u0110\u0111\u0005*\u0000\u0000\u0111\u0115\u0006"+
+		"\u0007\uffff\uffff\u0000\u0112\u0113\u0005)\u0000\u0000\u0113\u0115\u0006"+
 		"\u0007\uffff\uffff\u0000\u0114\u00f5\u0001\u0000\u0000\u0000\u0114\u00fb"+
 		"\u0001\u0000\u0000\u0000\u0114\u0101\u0001\u0000\u0000\u0000\u0114\u0104"+
 		"\u0001\u0000\u0000\u0000\u0114\u0108\u0001\u0000\u0000\u0000\u0114\u010c"+
@@ -1717,14 +1718,14 @@ public class CmmParser extends Parser {
 		"\u0000\u012a\u012b\n\f\u0000\u0000\u012b\u012c\u0005\n\u0000\u0000\u012c"+
 		"\u012d\u0003\u000e\u0007\u0000\u012d\u012e\u0005\u000b\u0000\u0000\u012e"+
 		"\u012f\u0006\u0007\uffff\uffff\u0000\u012f\u0135\u0001\u0000\u0000\u0000"+
-		"\u0130\u0131\n\u000b\u0000\u0000\u0131\u0132\u0005\u001b\u0000\u0000\u0132"+
-		"\u0133\u0005%\u0000\u0000\u0133\u0135\u0006\u0007\uffff\uffff\u0000\u0134"+
+		"\u0130\u0131\n\u000b\u0000\u0000\u0131\u0132\u0005\u001d\u0000\u0000\u0132"+
+		"\u0133\u0005\'\u0000\u0000\u0133\u0135\u0006\u0007\uffff\uffff\u0000\u0134"+
 		"\u0116\u0001\u0000\u0000\u0000\u0134\u011b\u0001\u0000\u0000\u0000\u0134"+
 		"\u0120\u0001\u0000\u0000\u0000\u0134\u0125\u0001\u0000\u0000\u0000\u0134"+
 		"\u012a\u0001\u0000\u0000\u0000\u0134\u0130\u0001\u0000\u0000\u0000\u0135"+
 		"\u0138\u0001\u0000\u0000\u0000\u0136\u0134\u0001\u0000\u0000\u0000\u0136"+
 		"\u0137\u0001\u0000\u0000\u0000\u0137\u000f\u0001\u0000\u0000\u0000\u0138"+
-		"\u0136\u0001\u0000\u0000\u0000\u0139\u013a\u0005%\u0000\u0000\u013a\u0146"+
+		"\u0136\u0001\u0000\u0000\u0000\u0139\u013a\u0005\'\u0000\u0000\u013a\u0146"+
 		"\u0005\u0003\u0000\u0000\u013b\u013c\u0003\u000e\u0007\u0000\u013c\u0143"+
 		"\u0006\b\uffff\uffff\u0000\u013d\u013e\u0005\u0004\u0000\u0000\u013e\u013f"+
 		"\u0003\u000e\u0007\u0000\u013f\u0140\u0006\b\uffff\uffff\u0000\u0140\u0142"+

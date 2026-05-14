@@ -2,10 +2,16 @@
 // var definition and assignment in one line
 int a = 0;
 
+// increment / decrement
+a++
+a--
+++a
+--a
+
 // pass by reference
 f(a);
 
-// compound assignments
+// compound assignments - #### DONE ####
 a += 1
 a -= 2
 a *= 3
@@ -27,4 +33,22 @@ int f() {
             return c;
         }
     }
+}
+
+// Struct arrays
+person[10] people;
+
+struct {
+    int age;
+    double weight;
+    double height;
+} person;
+
+// ternany operator
+a > b ? a : b;
+
+// breaks in control structures
+while (true) {
+    i = 1;
+    break;
 }
