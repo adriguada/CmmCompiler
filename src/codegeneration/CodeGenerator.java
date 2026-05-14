@@ -244,7 +244,7 @@ public class CodeGenerator implements AutoCloseable {
     }
 
     public void printSource() {
-        out.println("#source \"" + inputFile + "\"");
+        out.println("#source \"../" + inputFile + "\"");
     }
 
     public void printStatement(Statement s) {

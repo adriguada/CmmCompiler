@@ -52,3 +52,6 @@ while (true) {
     i = 1;
     break;
 }
+
+// power
+a ** 2

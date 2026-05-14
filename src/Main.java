@@ -12,6 +12,8 @@ import org.antlr.v4.runtime.*;
 import semantic.IdentificationVisitor;
 import semantic.TypeCheckingVisitor;
 
+import java.io.IOException;
+
 public class Main {
 	
 	public static void main(String... args) throws Exception {
@@ -21,7 +23,13 @@ public class Main {
 		}
 
 		// create a lexer that feeds off of input CharStream
-		CharStream input = CharStreams.fromFileName(args[0]);
+		CharStream input = null;
+		try {
+			input = CharStreams.fromFileName(args[0]);
+		} catch (IOException e) {
+			System.err.println("Input file not found: " + args[0]);
+		}
+
 		CmmLexer lexer = new CmmLexer(input);
 
 		// create a parser that feeds off the tokens buffer
