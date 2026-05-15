@@ -3,6 +3,8 @@ package semantic;
 import ast.*;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
+import ast.expStmt.Assignment;
+import ast.expStmt.FuncInvocation;
 import ast.expressions.*;
 import ast.statements.*;
 import ast.types.*;
@@ -32,7 +34,6 @@ public interface Visitor<TP, TR> {
     TR visit(Variable ast, TP param);
 
     // Statements
-    TR visit(Assignment ast, TP param);
     TR visit(CompAssignment ast, TP param);
     TR visit(IfElse ast, TP param);
     TR visit(Read ast, TP param);
@@ -42,6 +43,7 @@ public interface Visitor<TP, TR> {
 
     // Expression and Statement
     TR visit(FuncInvocation ast, TP param);
+    TR visit(Assignment ast, TP param);
 
     // Types
     TR visit(ArrayType ast, TP param);

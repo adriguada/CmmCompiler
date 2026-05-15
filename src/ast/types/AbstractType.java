@@ -1,6 +1,6 @@
 package ast.types;
 
-import ast.FuncInvocation;
+import ast.expStmt.FuncInvocation;
 import ast.expressions.*;
 import ast.statements.CompAssignment;
 import ast.statements.Statement;
@@ -91,8 +91,8 @@ public abstract class AbstractType implements Type {
     }
 
     @Override
-    public void assignableTo(Type type, Statement statement) {
-        if (type instanceof ErrorType) return;
+    public Type assignment(Type type, Statement statement) {
+        if (type instanceof ErrorType) return type;
 
         if (!isBuiltIn())
             new ErrorType(statement.getLine(), statement.getColumn(),
@@ -103,6 +103,8 @@ public abstract class AbstractType implements Type {
             new ErrorType(statement.getLine(), statement.getColumn(),
                     "Right hand expression must be a subtype of "
                             + type + ", but is " + this);
+
+        return type;
     }
 
     @Override
@@ -122,7 +124,7 @@ public abstract class AbstractType implements Type {
                 assert false : "Unknown operator " + statement.operator;
         }
 
-        compoundType.assignableTo(type, statement);
+        compoundType.assignment(type, statement);
     }
 
     @Override

@@ -1,0 +1,9 @@
+void main() {
+
+    int a;
+    double b;
+
+    b = 2.5;
+    a = b = 5; // error: double not promotable to int
+    a = 1 = 2; // error: not lvalue
+}

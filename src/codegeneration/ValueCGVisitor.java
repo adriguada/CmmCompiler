@@ -1,6 +1,7 @@
 package codegeneration;
 
-import ast.FuncInvocation;
+import ast.expStmt.Assignment;
+import ast.expStmt.FuncInvocation;
 import ast.definitions.VarDefinition;
 import ast.expressions.*;
 import ast.types.FunctionType;
@@ -40,6 +41,21 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void, Void> {
         cg.convertTo(exp.right.getType(), exp.getType());
 
         cg.arithmetic(exp.operator, exp.getType());
+
+        return null;
+    }
+
+    @Override
+    public Void visit(Assignment exp, Void param) {
+        exp.left.accept(addressCGVisitor, null);
+        exp.right.accept(this, null);
+
+        cg.convertTo(exp.right.getType(), exp.left.getType());
+
+        cg.store(exp.left.getType());
+
+        exp.right.accept(this, null);
+        cg.convertTo(exp.right.getType(), exp.left.getType());
 
         return null;
     }

@@ -8,6 +8,9 @@ P:
     ...
     (x) rest of expressions
 
+    // Extensions
+    (E3) Assignment:    expression1 -> expression2 expression3
+
 A:
     {   expression.lvalue    }
 
@@ -33,3 +36,8 @@ R:
     ...
 
     (x) expression.setLValue(false);
+
+    // Extensions
+    (E3) if (!expression2.getLvalue())
+              new ErrorType(expression2.getLine(), expression2.getColumn(),
+                     ("Expression " + expression2.getClass().getSimpleName() + " cannot be on the left side of assignment"));

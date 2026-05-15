@@ -1,4 +1,4 @@
-package ast;
+package ast.expStmt;
 
 import ast.expressions.AbstractExpression;
 import ast.expressions.Expression;

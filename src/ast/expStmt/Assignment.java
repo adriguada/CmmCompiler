@@ -1,11 +1,12 @@
-package ast.statements;
+package ast.expStmt;
 
-import ast.AbstractLocatable;
+import ast.expressions.AbstractExpression;
 import ast.expressions.Expression;
+import ast.statements.Statement;
 import semantic.Visitor;
 import util.ArgumentsCheck;
 
-public class Assignment extends AbstractLocatable implements Statement {
+public class Assignment extends AbstractExpression implements Statement {
 
     public Expression left, right;
 

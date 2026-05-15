@@ -23,7 +23,7 @@ public class ErrorType extends AbstractType implements Locatable {
     }
 
     @Override
-    public void assignableTo(Type type, Statement statement) {}
+    public Type assignment(Type type, Statement statement) { return null; }
 
     @Override
     public void readable(Expression expression) {}

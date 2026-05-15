@@ -30,6 +30,7 @@ P:
 
     (E1) CompAssignment:    statement -> expression1 expression2
     (E2) TernaryOp:         expression1 -> expression2 expression3 expression4
+    (E3) Assignment:        expression1 -> expression2 expression3
 
 A:
     {    expression.type, (i) statement.returnType    }
@@ -51,7 +52,7 @@ R:
     (13) expression.type = DoubleType.getInstance();
 
     // Statements
-    (14) expression2.type.assignableTo(expression1.type);
+    (14) expression2.type.assignment(expression1.type);
     (15) expression1.type.parenthesis(expression2*);
     (16) expressions.type.mustBeCondition();
          statement1*.forEach(stmt -> stmt.returnType = statement.returnType);
@@ -68,3 +69,4 @@ R:
     // Extensions
     (E1) expression2.type.compoundAssignableTo(expression1.type);
     (E2) expression1.type = expression2.type.ternary(expression3.type, expression4.type);
+    (E3) expression1.type = expression3.type.assignment(expression2.type);

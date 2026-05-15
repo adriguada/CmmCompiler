@@ -6,6 +6,7 @@ grammar Cmm;
     import ast.statements.*;
     import ast.expressions.*;
     import ast.types.*;
+    import ast.expStmt.*;
 }
 
 program returns [Program ast]
@@ -94,9 +95,10 @@ statements returns [List<Statement> ast = new ArrayList<>()]:
          | stmt='while' '(' e1=expression ')' block    { $ast.add(new While($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $block.ast)); }
          | stmt='if' '(' e1=expression ')' b1=block    { $ast.add(new IfElse($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $b1.ast)); }
          | stmt='if' '(' e1=expression ')' b1=block 'else' b2=block    { $ast.add(new IfElse($stmt.getLine(), $stmt.getCharPositionInLine()+1, $e1.ast, $b1.ast, $b2.ast)); }
-         | e1=expression '=' e2=expression ';'    { $ast.add(new Assignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast)); }
          | e1=expression op=('+'|'-'|'*'|'/'|'%'|'&'|'|') '=' e2=expression ';'    { $ast.add(new CompAssignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast)); }
-         | funcInvocation ';'    { $ast.add($funcInvocation.ast); }
+     //  | <assoc=right> e1=expression '=' e2=expression ';'    { $ast.add(new Assignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast)); }
+     //  | funcInvocation ';'    { $ast.add($funcInvocation.ast); }
+         | e1=expression ';' { $ast.add((Statement) $e1.ast); } // This is for those statements that are also expressions
          ;
 
 expression returns [Expression ast]:
@@ -112,6 +114,7 @@ expression returns [Expression ast]:
           | <assoc=right> e1=expression '?' e2=expression ':' e3=expression    { $ast = new TernaryOp($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast, $e3.ast); }
           | '-' e1=expression    { $ast = new UnaryMinus($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast); }
           | '!' e1=expression    { $ast = new Negation($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast); }
+          | <assoc=right> e1=expression '=' e2=expression    { $ast = new Assignment($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast); }
           | ID    { $ast = new Variable($ID.getLine(), $ID.getCharPositionInLine()+1, $ID.text); }
           | i1=INT_CONSTANT    { $ast = new IntLiteral($i1.getLine(), $i1.getCharPositionInLine()+1, LexerHelper.lexemeToInt($i1.text)); }
           | r1=REAL_CONSTANT    { $ast = new DoubleLiteral($r1.getLine(), $r1.getCharPositionInLine()+1, LexerHelper.lexemeToDouble($r1.text)); }

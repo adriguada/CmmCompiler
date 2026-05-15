@@ -1,6 +1,7 @@
 package semantic;
 
-import ast.FuncInvocation;
+import ast.expStmt.Assignment;
+import ast.expStmt.FuncInvocation;
 import ast.Program;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
@@ -118,13 +119,6 @@ public abstract class AbstractVisitor<TP,TR> implements Visitor<TP,TR> {
 
     // Statements --------------------------------------------------------------
     @Override
-    public TR visit(Assignment assignment, TP param) {
-        assignment.left.accept(this, param);
-        assignment.right.accept(this, param);
-        return null;
-    }
-
-    @Override
     public TR visit(CompAssignment compAssignment, TP param) {
         compAssignment.left.accept(this, param);
         compAssignment.right.accept(this, param);
@@ -173,6 +167,12 @@ public abstract class AbstractVisitor<TP,TR> implements Visitor<TP,TR> {
         return null;
     }
 
+    @Override
+    public TR visit(Assignment assignment, TP param) {
+        assignment.left.accept(this, param);
+        assignment.right.accept(this, param);
+        return null;
+    }
 
     // Types -------------------------------------------------------------------
     @Override

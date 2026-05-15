@@ -1,6 +1,7 @@
 package codegeneration;
 
-import ast.FuncInvocation;
+import ast.expStmt.Assignment;
+import ast.expStmt.FuncInvocation;
 import ast.Program;
 import ast.definitions.Definition;
 import ast.definitions.FuncDefinition;

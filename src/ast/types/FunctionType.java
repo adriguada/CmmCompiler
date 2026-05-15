@@ -1,6 +1,6 @@
 package ast.types;
 
-import ast.FuncInvocation;
+import ast.expStmt.FuncInvocation;
 import ast.definitions.VarDefinition;
 import ast.expressions.Expression;
 import semantic.Visitor;

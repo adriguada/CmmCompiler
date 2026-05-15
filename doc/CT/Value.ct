@@ -1,3 +1,14 @@
+value[[ Assignment: expression1 -> expression2 expression3 ]] =
+                address[[ expression2 ]]
+                value[[ expression3 ]]
+
+                expression3.type.convertTo(expression2.type)
+
+                <store> expression2.type.suffix()
+
+                value[[ expression3 ]]
+                expression3.type.convertTo(expression2.type)
+
 value[[ TernaryOp: expression1 -> expression2 expression3 expression4 ]] =
                 String secondOpt = cg.nextLabel()
                 String exit = cg.nextLabel()

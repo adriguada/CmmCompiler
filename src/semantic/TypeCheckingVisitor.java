@@ -1,6 +1,7 @@
 package semantic;
 
-import ast.FuncInvocation;
+import ast.expStmt.Assignment;
+import ast.expStmt.FuncInvocation;
 import ast.definitions.FuncDefinition;
 import ast.expressions.*;
 import ast.statements.*;
@@ -122,16 +123,6 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
     }
 
     @Override
-    public Void visit(FuncInvocation exp, Type arg) {
-        exp.name.accept(this, null);
-        exp.params.forEach(param -> param.accept(this, null));
-
-        exp.type = exp.name.getType().parenthesis(exp.params, exp);
-
-        return null;
-    }
-
-    @Override
     public Void visit(IntLiteral exp, Type arg) {
         exp.type = IntType.getInstance();
 
@@ -153,22 +144,6 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
     }
 
     // Statements --------------------------------------------------------------
-    @Override
-    public Void visit(Assignment assignment, Type arg) {
-        assignment.left.accept(this, null);
-        assignment.right.accept(this, null);
-
-        if (!assignment.left.getLvalue()) {
-            new ErrorType(assignment.left.getLine(), assignment.left.getColumn(),
-                    ("Expression " + assignment.left.getClass().getSimpleName() +
-                            " cannot be on the left side of assignment"));
-        }
-
-        assignment.right.getType().assignableTo(assignment.left.getType(), assignment);
-
-        return null;
-    }
-
     @Override
     public Void visit(CompAssignment assignment, Type arg) {
         assignment.left.accept(this, null);
@@ -236,6 +211,34 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
         write.expression.accept(this, null);
 
         write.expression.getType().writeable(write.expression);
+
+        return null;
+    }
+
+    // Expressions and statement -----------------------------------------------
+    @Override
+    public Void visit(Assignment assignment, Type arg) {
+        assignment.left.accept(this, null);
+        assignment.right.accept(this, null);
+
+        if (!assignment.left.getLvalue()) {
+            new ErrorType(assignment.left.getLine(), assignment.left.getColumn(),
+                    ("Expression " + assignment.left.getClass().getSimpleName() +
+                            " cannot be on the left side of assignment"));
+        }
+
+        assignment.type = assignment.right.getType()
+                .assignment(assignment.left.getType(), assignment);
+
+        return null;
+    }
+
+    @Override
+    public Void visit(FuncInvocation exp, Type arg) {
+        exp.name.accept(this, null);
+        exp.params.forEach(param -> param.accept(this, null));
+
+        exp.type = exp.name.getType().parenthesis(exp.params, exp);
 
         return null;
     }
