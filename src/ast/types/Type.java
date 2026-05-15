@@ -19,6 +19,7 @@ public interface Type extends ASTNode {
     Type negation(Negation ast);
     Type minus(UnaryMinus ast);
     Type parenthesis(List<Expression> params, FuncInvocation ast);
+    Type ternary(Type first, Type second, TernaryOp ast);
 
     void assignableTo(Type type, Statement statement);
     void compoundAssignableTo(Type type, CompAssignment statement);

@@ -27,6 +27,7 @@ public interface Visitor<TP, TR> {
     TR visit(IntLiteral ast, TP param);
     TR visit(Logical ast, TP param);
     TR visit(Negation ast, TP param);
+    TR visit(TernaryOp ast, TP param);
     TR visit(UnaryMinus ast, TP param);
     TR visit(Variable ast, TP param);
 

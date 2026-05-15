@@ -81,6 +81,16 @@ public abstract class AbstractType implements Type {
     }
 
     @Override
+    public Type ternary(Type first, Type second, TernaryOp exp) {
+        if (first instanceof ErrorType) return first;
+        if (second instanceof ErrorType) return second;
+
+        this.mustBeCondition(exp);
+
+        return first.superType(second);
+    }
+
+    @Override
     public void assignableTo(Type type, Statement statement) {
         if (type instanceof ErrorType) return;
 

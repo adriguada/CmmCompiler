@@ -109,6 +109,7 @@ expression returns [Expression ast]:
           | e1=expression op=('+'|'-') e2=expression    { $ast = new Arithmetic($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
           | e1=expression op=('>'|'<'|'=='|'<='|'>='|'!=') e2=expression    { $ast = new Comparison($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
           | e1=expression op=('||'|'&&') e2=expression    { $ast = new Logical($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
+          | <assoc=right> e1=expression '?' e2=expression ':' e3=expression    { $ast = new TernaryOp($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast, $e3.ast); }
           | '-' e1=expression    { $ast = new UnaryMinus($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast); }
           | '!' e1=expression    { $ast = new Negation($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast); }
           | ID    { $ast = new Variable($ID.getLine(), $ID.getCharPositionInLine()+1, $ID.text); }

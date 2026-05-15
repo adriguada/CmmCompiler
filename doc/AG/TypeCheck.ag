@@ -29,6 +29,7 @@ P:
     // Extensions
 
     (E1) CompAssignment:    statement -> expression1 expression2
+    (E2) TernaryOp:         expression1 -> expression2 expression3 expression4
 
 A:
     {    expression.type, (i) statement.returnType    }
@@ -66,3 +67,4 @@ R:
 
     // Extensions
     (E1) expression2.type.compoundAssignableTo(expression1.type);
+    (E2) expression1.type = expression2.type.ternary(expression3.type, expression4.type);

@@ -92,6 +92,19 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
     }
 
     @Override
+    public Void visit(TernaryOp exp, Type arg) {
+        exp.condition.accept(this, null);
+        exp.first.accept(this, null);
+        exp.second.accept(this, null);
+
+        exp.type = exp.condition.getType()
+                .ternary(exp.first.getType(),
+                        exp.second.getType(), exp);
+
+        return null;
+    }
+
+    @Override
     public Void visit(UnaryMinus exp, Type arg) {
         exp.expression.accept(this, null);
 

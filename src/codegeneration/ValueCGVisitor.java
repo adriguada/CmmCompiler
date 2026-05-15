@@ -144,6 +144,27 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void, Void> {
     }
 
     @Override
+    public Void visit(TernaryOp exp, Void param) {
+        String secondOpt = cg.nextLabel();
+        String exit = cg.nextLabel();
+
+        exp.condition.accept(this, null);
+        cg.jz(secondOpt);
+
+        exp.first.accept(this, null);
+        cg.convertTo(exp.first.getType(), exp.getType());
+        cg.jmp(exit);
+
+        cg.label(secondOpt);
+        exp.second.accept(this, null);
+        cg.convertTo(exp.second.getType(), exp.getType());
+
+        cg.label(exit);
+
+        return null;
+    }
+
+    @Override
     public Void visit(UnaryMinus exp, Void param) {
         exp.expression.accept(this, null);
         cg.convertTo(exp.expression.getType(), exp.getType());

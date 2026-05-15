@@ -98,6 +98,14 @@ public abstract class AbstractVisitor<TP,TR> implements Visitor<TP,TR> {
     }
 
     @Override
+    public TR visit(TernaryOp ternaryOp, TP param) {
+        ternaryOp.condition.accept(this, param);
+        ternaryOp.first.accept(this, param);
+        ternaryOp.second.accept(this, param);
+        return null;
+    }
+
+    @Override
     public TR visit(UnaryMinus unaryMinus, TP param) {
         unaryMinus.expression.accept(this, param);
         return null;
