@@ -1,3 +1,15 @@
+execute[[ Increment: statement -> expression ]] =
+                String op = statement.leftOp || statement.rightOp;
+                address[[ expression ]]
+
+                value[[ expression ]]
+                <push> expression.type.suffix() < 1>
+                if (op == "++")
+                    <add> expression.type.suffix()
+                else
+                    <sub> expression.type.suffix()
+                <store> expression.type.suffix()
+
 execute[[ Return: statement -> expression ]](int bytesReturn, int bytesLocals, int bytesParams, Type returnType) =
                 value[[ expression ]]
                 expression.type.convertTo(returnType)

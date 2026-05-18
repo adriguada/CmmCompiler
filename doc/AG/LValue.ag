@@ -10,6 +10,8 @@ P:
 
     // Extensions
     (E3) Assignment:    expression1 -> expression2 expression3
+    (E4a) Increment:     expression1 -> expression2
+    (E4b) Increment:     statement -> expression
 
 A:
     {   expression.lvalue    }
@@ -41,3 +43,11 @@ R:
     (E3) if (!expression2.getLvalue())
               new ErrorType(expression2.getLine(), expression2.getColumn(),
                      ("Expression " + expression2.getClass().getSimpleName() + " cannot be on the left side of assignment"));
+
+    (E4a) if (!expression2.getLvalue())
+               new ErrorType(expression2.getLine(), expression2.getColumn(),
+                      ("Expression " + expression2.getClass().getSimpleName() + " cannot be incremented"));
+
+    (E4b) if (!expression.getLvalue())
+                   new ErrorType(expression.getLine(), expression.getColumn(),
+                          ("Expression " + expression.getClass().getSimpleName() + " cannot be incremented"));

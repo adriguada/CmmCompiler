@@ -3,6 +3,7 @@ package codegeneration;
 import ast.expStmt.Assignment;
 import ast.expStmt.FuncInvocation;
 import ast.definitions.VarDefinition;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.types.FunctionType;
 import ast.types.IntType;
@@ -118,6 +119,32 @@ public class ValueCGVisitor extends AbstractCGVisitor<Void, Void> {
 
         cg.call(exp.name.name);
 
+        return null;
+    }
+
+    @Override
+    public Void visit(Increment exp, Void param) {
+        if (exp.leftOp != null) { // ++i
+            // increment and then push i
+            exp.expression.accept(addressCGVisitor, null);
+
+            exp.expression.accept(this, null);
+            cg.increment(exp.leftOp, exp.expression.getType());
+
+            cg.store(exp.expression.getType());
+            exp.expression.accept(this, null);
+
+        } else { // i++
+            // push i and then increment
+            exp.expression.accept(this, null);
+
+            exp.expression.accept(addressCGVisitor, null);
+
+            exp.expression.accept(this, null);
+            cg.increment(exp.rightOp, exp.expression.getType());
+
+            cg.store(exp.expression.getType());
+        }
         return null;
     }
 

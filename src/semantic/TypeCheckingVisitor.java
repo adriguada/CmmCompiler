@@ -3,6 +3,7 @@ package semantic;
 import ast.expStmt.Assignment;
 import ast.expStmt.FuncInvocation;
 import ast.definitions.FuncDefinition;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.statements.*;
 import ast.types.*;
@@ -240,6 +241,20 @@ public class TypeCheckingVisitor extends AbstractVisitor<Type, Void> {
 
         exp.type = exp.name.getType().parenthesis(exp.params, exp);
 
+        return null;
+    }
+
+    @Override
+    public Void visit(Increment exp, Type arg) {
+        exp.expression.accept(this, null);
+
+        if (!exp.expression.getLvalue()) {
+            new ErrorType(exp.expression.getLine(), exp.expression.getColumn(),
+                    ("Expression " + exp.expression.getClass().getSimpleName() +
+                            " cannot perform increment/decrement operation"));
+        }
+
+        exp.type = exp.expression.getType().increment(exp);
         return null;
     }
 

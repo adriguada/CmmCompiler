@@ -1,5 +1,6 @@
 package ast.types;
 
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import semantic.Visitor;
 
@@ -73,6 +74,11 @@ public class IntType extends AbstractType {
 
     @Override
     public Type negation(Negation ast) {
+        return IntType.getInstance();
+    }
+
+    @Override
+    public Type increment(Increment ast) {
         return IntType.getInstance();
     }
 

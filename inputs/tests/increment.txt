@@ -1,0 +1,23 @@
+void main() {
+
+    int a;
+    a = 1;
+
+    write a, '\n';
+
+    write a++, ' ', a, ' ', ++a, '\n';
+
+    double d;
+    d = 1.5;
+
+    write d, '\n';
+
+    write d++, ' ', d, ' ', ++d, '\n';
+
+    int c;
+    c = 1;
+
+    write c, '\n';
+
+    write c--, ' ', c, ' ', --c, '\n';
+}

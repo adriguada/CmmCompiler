@@ -130,6 +130,22 @@ public class CodeGenerator implements AutoCloseable {
         }
     }
 
+    public void increment(String op, Type type) {
+        pushi(1);
+        convertTo(IntType.getInstance(), type);
+
+        switch (op) {
+            case "++":
+                out.println("\t\tadd" + type.suffix());
+                break;
+            case "--":
+                out.println("\t\tsub" + type.suffix());
+                break;
+            default:
+                assert false: "Unknown operator " + op;
+        }
+    }
+
     public void not() {
         out.println("\t\tnot");
     }

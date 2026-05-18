@@ -6,6 +6,7 @@ import ast.Program;
 import ast.definitions.Definition;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
+import ast.expStmt.Increment;
 import ast.statements.*;
 import ast.types.FunctionType;
 import ast.types.VoidType;
@@ -225,6 +226,19 @@ public class ExecuteCGVisitor extends AbstractCGVisitor<CgDTO, Void> {
         if (!(ast.getType() instanceof VoidType))
             cg.pop(ast.getType());
 
+        return null;
+    }
+
+    @Override
+    public Void visit(Increment ast, CgDTO dto) {
+        String op = ast.leftOp == null ? ast.rightOp : ast.leftOp;
+
+        ast.expression.accept(addressCGVisitor, null);
+
+        ast.expression.accept(valueCGVisitor, null);
+        cg.increment(op, ast.expression.getType());
+
+        cg.store(ast.expression.getType());
         return null;
     }
 }

@@ -107,6 +107,8 @@ expression returns [Expression ast]:
           | funcInvocation    { $ast = $funcInvocation.ast; }
           | e1=expression '[' e2=expression ']'    { $ast = new Indexing($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $e2.ast); }
           | e1=expression '.' ID    { $ast = new FieldAccess($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $ID.text); }
+          | op=('++'|'--') e1=expression    { $ast = new Increment($e1.ast.getLine(), $e1.ast.getColumn(), $op.text, $e1.ast, null); }
+          | e1=expression op=('++'|'--')    { $ast = new Increment($e1.ast.getLine(), $e1.ast.getColumn(), null, $e1.ast, $op.text); }
           | e1=expression op=('*'|'/'|'%') e2=expression    { $ast = new Arithmetic($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
           | e1=expression op=('+'|'-') e2=expression    { $ast = new Arithmetic($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }
           | e1=expression op=('>'|'<'|'=='|'<='|'>='|'!=') e2=expression    { $ast = new Comparison($e1.ast.getLine(), $e1.ast.getColumn(), $e1.ast, $op.text, $e2.ast); }

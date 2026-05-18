@@ -1,3 +1,26 @@
+value[[ Increment: expression1 -> expression2 ]] =
+                if (statement.leftOp != null) {
+                    address[[ expression2 ]]
+                    value[[ expression2 ]]
+                    <push> expression2.type.suffix() < 1>
+                    if (statement.leftOp == "++")
+                        <add> expression2.type.suffix()
+                    else
+                        <sub> expression2.type.suffix()
+                    <store> expression2.type.suffix()
+                    value[[expression2]]
+                } else {
+                    value[[expression2]]
+                    address[[ expression2 ]]
+                    value[[ expression2 ]]
+                    <push> expression2.type.suffix() < 1>
+                    if (statement.leftOp == "++")
+                        <add> expression2.type.suffix()
+                    else
+                        <sub> expression2.type.suffix()
+                    <store> expression2.type.suffix()
+                }
+
 value[[ Assignment: expression1 -> expression2 expression3 ]] =
                 address[[ expression2 ]]
                 value[[ expression3 ]]

@@ -31,6 +31,8 @@ P:
     (E1) CompAssignment:    statement -> expression1 expression2
     (E2) TernaryOp:         expression1 -> expression2 expression3 expression4
     (E3) Assignment:        expression1 -> expression2 expression3
+    (E4a) Increment:         expression1 -> expression2
+    (E4b) Increment:         statement -> expression
 
 A:
     {    expression.type, (i) statement.returnType    }
@@ -70,3 +72,5 @@ R:
     (E1) expression2.type.compoundAssignableTo(expression1.type);
     (E2) expression1.type = expression2.type.ternary(expression3.type, expression4.type);
     (E3) expression1.type = expression3.type.assignment(expression2.type);
+    (E4a) expression1.type = expression2.type.increment();
+    (E4b) expression.type.increment();

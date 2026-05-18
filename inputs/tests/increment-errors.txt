@@ -1,0 +1,13 @@
+void main() {
+    char a;
+
+    a = 'a';
+    a++; // error unsupported char type
+    ++a; // error unsupported char type
+
+    ++(1 + 2); // error not lvalue expression
+
+    int b;
+    b = 1;
+    ++b++; // error not lvalue expression
+}

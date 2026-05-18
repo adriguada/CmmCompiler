@@ -1,5 +1,6 @@
 package ast.types;
 
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import semantic.Visitor;
 
@@ -50,6 +51,11 @@ public class DoubleType extends AbstractType {
 
     @Override
     public Type minus(UnaryMinus ast) {
+        return DoubleType.getInstance();
+    }
+
+    @Override
+    public Type increment(Increment ast) {
         return DoubleType.getInstance();
     }
 

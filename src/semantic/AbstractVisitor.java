@@ -5,6 +5,7 @@ import ast.expStmt.FuncInvocation;
 import ast.Program;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.statements.*;
 import ast.types.*;
@@ -171,6 +172,12 @@ public abstract class AbstractVisitor<TP,TR> implements Visitor<TP,TR> {
     public TR visit(Assignment assignment, TP param) {
         assignment.left.accept(this, param);
         assignment.right.accept(this, param);
+        return null;
+    }
+
+    @Override
+    public TR visit(Increment increment, TP param) {
+        increment.expression.accept(this, param);
         return null;
     }
 

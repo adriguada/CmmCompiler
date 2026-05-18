@@ -2,6 +2,7 @@ package ast.types;
 
 import ast.ASTNode;
 import ast.expStmt.FuncInvocation;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.statements.CompAssignment;
 import ast.statements.Statement;
@@ -21,6 +22,7 @@ public interface Type extends ASTNode {
     Type parenthesis(List<Expression> params, FuncInvocation ast);
     Type ternary(Type first, Type second, TernaryOp ast);
     Type assignment(Type type, Statement statement);
+    Type increment(Increment ast);
 
     void compoundAssignableTo(Type type, CompAssignment statement);
     void mustBeCondition(Expression expression);

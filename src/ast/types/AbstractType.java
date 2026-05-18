@@ -1,6 +1,7 @@
 package ast.types;
 
 import ast.expStmt.FuncInvocation;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.statements.CompAssignment;
 import ast.statements.Statement;
@@ -105,6 +106,12 @@ public abstract class AbstractType implements Type {
                             + type + ", but is " + this);
 
         return type;
+    }
+
+    @Override
+    public Type increment(Increment exp) {
+        return new ErrorType(exp.getLine(), exp.getColumn(),
+                "Not supported incrementation operation for type " + this);
     }
 
     @Override

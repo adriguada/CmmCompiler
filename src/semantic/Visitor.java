@@ -5,6 +5,7 @@ import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
 import ast.expStmt.Assignment;
 import ast.expStmt.FuncInvocation;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.statements.*;
 import ast.types.*;
@@ -44,6 +45,7 @@ public interface Visitor<TP, TR> {
     // Expression and Statement
     TR visit(FuncInvocation ast, TP param);
     TR visit(Assignment ast, TP param);
+    TR visit(Increment ast, TP param);
 
     // Types
     TR visit(ArrayType ast, TP param);

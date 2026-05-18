@@ -5,6 +5,7 @@ import ast.expStmt.FuncInvocation;
 import ast.Program;
 import ast.definitions.FuncDefinition;
 import ast.definitions.VarDefinition;
+import ast.expStmt.Increment;
 import ast.expressions.*;
 import ast.statements.*;
 import ast.types.*;
@@ -129,6 +130,11 @@ public abstract class AbstractCGVisitor<TP, TR> implements Visitor<TP, TR> {
 
     @Override
     public TR visit(FuncInvocation ast, TP param) {
+        return unsupported();
+    }
+
+    @Override
+    public TR visit(Increment ast, TP param) {
         return unsupported();
     }
 
