@@ -1,0 +1,261 @@
+#source "../inputs/tests/increment.txt"
+
+		' * Global variables:
+call main
+halt
+
+main:
+		' * Local variables:
+		' * int a (offset -2)
+		' * double d (offset -6)
+		' * int c (offset -8)
+		enter 8
+
+#line	4
+		' * a = 1
+		push BP
+		pushi -2
+		addi
+		pushi 1
+		storei
+
+#line	6
+		' * write a
+		push BP
+		pushi -2
+		addi
+		loadi
+		outi
+
+#line	6
+		' * write 
+
+		pushb 10
+		outb
+
+#line	8
+		' * write ast.expStmt.Increment@2a32de6c
+		push BP
+		pushi -2
+		addi
+		loadi
+		push BP
+		pushi -2
+		addi
+		push BP
+		pushi -2
+		addi
+		loadi
+		pushi 1
+		addi
+		storei
+		outi
+
+#line	8
+		' * write  
+		pushb 32
+		outb
+
+#line	8
+		' * write a
+		push BP
+		pushi -2
+		addi
+		loadi
+		outi
+
+#line	8
+		' * write  
+		pushb 32
+		outb
+
+#line	8
+		' * write ast.expStmt.Increment@7692d9cc
+		push BP
+		pushi -2
+		addi
+		push BP
+		pushi -2
+		addi
+		loadi
+		pushi 1
+		addi
+		storei
+		push BP
+		pushi -2
+		addi
+		loadi
+		outi
+
+#line	8
+		' * write 
+
+		pushb 10
+		outb
+
+#line	11
+		' * d = 1.5
+		push BP
+		pushi -6
+		addi
+		pushf 1.5
+		storef
+
+#line	13
+		' * write d
+		push BP
+		pushi -6
+		addi
+		loadf
+		outf
+
+#line	13
+		' * write 
+
+		pushb 10
+		outb
+
+#line	15
+		' * write ast.expStmt.Increment@7f1302d6
+		push BP
+		pushi -6
+		addi
+		loadf
+		push BP
+		pushi -6
+		addi
+		push BP
+		pushi -6
+		addi
+		loadf
+		pushi 1
+		i2f
+		addf
+		storef
+		outf
+
+#line	15
+		' * write  
+		pushb 32
+		outb
+
+#line	15
+		' * write d
+		push BP
+		pushi -6
+		addi
+		loadf
+		outf
+
+#line	15
+		' * write  
+		pushb 32
+		outb
+
+#line	15
+		' * write ast.expStmt.Increment@43ee72e6
+		push BP
+		pushi -6
+		addi
+		push BP
+		pushi -6
+		addi
+		loadf
+		pushi 1
+		i2f
+		addf
+		storef
+		push BP
+		pushi -6
+		addi
+		loadf
+		outf
+
+#line	15
+		' * write 
+
+		pushb 10
+		outb
+
+#line	18
+		' * c = 1
+		push BP
+		pushi -8
+		addi
+		pushi 1
+		storei
+
+#line	20
+		' * write c
+		push BP
+		pushi -8
+		addi
+		loadi
+		outi
+
+#line	20
+		' * write 
+
+		pushb 10
+		outb
+
+#line	22
+		' * write ast.expStmt.Increment@23529fee
+		push BP
+		pushi -8
+		addi
+		loadi
+		push BP
+		pushi -8
+		addi
+		push BP
+		pushi -8
+		addi
+		loadi
+		pushi 1
+		subi
+		storei
+		outi
+
+#line	22
+		' * write  
+		pushb 32
+		outb
+
+#line	22
+		' * write c
+		push BP
+		pushi -8
+		addi
+		loadi
+		outi
+
+#line	22
+		' * write  
+		pushb 32
+		outb
+
+#line	22
+		' * write ast.expStmt.Increment@4fe767f3
+		push BP
+		pushi -8
+		addi
+		push BP
+		pushi -8
+		addi
+		loadi
+		pushi 1
+		subi
+		storei
+		push BP
+		pushi -8
+		addi
+		loadi
+		outi
+
+#line	22
+		' * write 
+
+		pushb 10
+		outb
+		ret 0, 8, 0

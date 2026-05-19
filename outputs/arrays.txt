@@ -1,0 +1,13 @@
+#source "inputs/tests/arrays.txt"
+
+		' * Global variables:
+call main
+halt
+
+main:
+		' * Local variables:
+		' * IntType [ 1 ] oneD (offset -2)
+		' * ArrayType [ 2 ] twoD (offset -6)
+		' * ArrayType [ 3 ] threeD (offset -18)
+		enter 18
+		ret 0, 18, 0

@@ -1,0 +1,205 @@
+#source "inputs/tests/helloWorld.txt"
+
+		' * Global variables:
+call main
+halt
+
+main:
+		' * Local variables:
+		' * CharType [ 12 ] string (offset -12)
+		' * int c (offset -14)
+		enter 14
+
+#line	5
+		' * c = 0
+		push BP
+		pushi -14
+		addi
+		pushi 0
+		storei
+
+#line	7
+		' * string[0] = H
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 0
+		muli
+		addi
+		pushb 72
+		storeb
+
+#line	8
+		' * string[1] = e
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 1
+		muli
+		addi
+		pushb 101
+		storeb
+
+#line	9
+		' * string[2] = l
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 2
+		muli
+		addi
+		pushb 108
+		storeb
+
+#line	10
+		' * string[3] = l
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 3
+		muli
+		addi
+		pushb 108
+		storeb
+
+#line	11
+		' * string[4] = o
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 4
+		muli
+		addi
+		pushb 111
+		storeb
+
+#line	12
+		' * string[5] =  
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 5
+		muli
+		addi
+		pushb 32
+		storeb
+
+#line	13
+		' * string[6] = w
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 6
+		muli
+		addi
+		pushb 119
+		storeb
+
+#line	14
+		' * string[7] = o
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 7
+		muli
+		addi
+		pushb 111
+		storeb
+
+#line	15
+		' * string[8] = r
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 8
+		muli
+		addi
+		pushb 114
+		storeb
+
+#line	16
+		' * string[9] = l
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 9
+		muli
+		addi
+		pushb 108
+		storeb
+
+#line	17
+		' * string[10] = d
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 10
+		muli
+		addi
+		pushb 100
+		storeb
+
+#line	18
+		' * string[11] = !
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		pushi 11
+		muli
+		addi
+		pushb 33
+		storeb
+
+#line	20
+		' * while ( c < 12 ) ...
+label1:
+		push BP
+		pushi -14
+		addi
+		loadi
+		pushi 12
+		lti
+		jz label2
+
+#line	21
+		' * write string[c]
+		push BP
+		pushi -12
+		addi
+		pushi 1
+		push BP
+		pushi -14
+		addi
+		loadi
+		muli
+		addi
+		loadb
+		outb
+
+#line	22
+		' * c = c + 1
+		push BP
+		pushi -14
+		addi
+		push BP
+		pushi -14
+		addi
+		loadi
+		pushi 1
+		addi
+		storei
+		jmp label1
+label2:
+		ret 0, 14, 0

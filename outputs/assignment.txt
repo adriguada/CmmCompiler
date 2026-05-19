@@ -1,0 +1,244 @@
+#source "../inputs/tests/assignment.txt"
+
+		' * Global variables:
+call main
+halt
+
+f:
+		enter 0
+
+#line	2
+		' * return 5
+		pushi 5
+		ret 2, 0, 0
+main:
+		' * Local variables:
+		' * int a (offset -2)
+		' * int b (offset -4)
+		enter 4
+
+#line	9
+		' * a = 1
+		push BP
+		pushi -2
+		addi
+		pushi 1
+		storei
+
+#line	10
+		' * b = 1
+		push BP
+		pushi -4
+		addi
+		pushi 1
+		storei
+
+#line	12
+		' * write a
+		pushb 97
+		outb
+
+#line	12
+		' * write  
+		pushb 32
+		outb
+
+#line	12
+		' * write =
+		pushb 61
+		outb
+
+#line	12
+		' * write  
+		pushb 32
+		outb
+
+#line	12
+		' * write a
+		push BP
+		pushi -2
+		addi
+		loadi
+		outi
+
+#line	12
+		' * write 
+
+		pushb 10
+		outb
+
+#line	13
+		' * write b
+		pushb 98
+		outb
+
+#line	13
+		' * write  
+		pushb 32
+		outb
+
+#line	13
+		' * write =
+		pushb 61
+		outb
+
+#line	13
+		' * write  
+		pushb 32
+		outb
+
+#line	13
+		' * write b
+		push BP
+		pushi -4
+		addi
+		loadi
+		outi
+
+#line	13
+		' * write 
+
+		pushb 10
+		outb
+
+#line	14
+		' * b = a = 2
+		push BP
+		pushi -4
+		addi
+		push BP
+		pushi -2
+		addi
+		pushi 2
+		storei
+		pushi 2
+		storei
+
+#line	15
+		' * write a
+		pushb 97
+		outb
+
+#line	15
+		' * write  
+		pushb 32
+		outb
+
+#line	15
+		' * write =
+		pushb 61
+		outb
+
+#line	15
+		' * write  
+		pushb 32
+		outb
+
+#line	15
+		' * write a
+		push BP
+		pushi -2
+		addi
+		loadi
+		outi
+
+#line	15
+		' * write 
+
+		pushb 10
+		outb
+
+#line	16
+		' * write b
+		pushb 98
+		outb
+
+#line	16
+		' * write  
+		pushb 32
+		outb
+
+#line	16
+		' * write =
+		pushb 61
+		outb
+
+#line	16
+		' * write  
+		pushb 32
+		outb
+
+#line	16
+		' * write b
+		push BP
+		pushi -4
+		addi
+		loadi
+		outi
+
+#line	16
+		' * write 
+
+		pushb 10
+		outb
+
+#line	18
+		' * write a + b = 1
+		push BP
+		pushi -2
+		addi
+		loadi
+		push BP
+		pushi -4
+		addi
+		pushi 1
+		storei
+		pushi 1
+		addi
+		outi
+
+#line	18
+		' * write 
+
+		pushb 10
+		outb
+
+#line	19
+		' * write b
+		pushb 98
+		outb
+
+#line	19
+		' * write  
+		pushb 32
+		outb
+
+#line	19
+		' * write =
+		pushb 61
+		outb
+
+#line	19
+		' * write  
+		pushb 32
+		outb
+
+#line	19
+		' * write b
+		push BP
+		pushi -4
+		addi
+		loadi
+		outi
+
+#line	19
+		' * write 
+
+		pushb 10
+		outb
+
+#line	20
+		' * write f()
+call f
+		outi
+		ret 0, 4, 0

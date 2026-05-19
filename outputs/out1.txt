@@ -1,0 +1,225 @@
+#source "inputs/codeGen/input.txt"
+
+		' * Global variables:
+		' * char c (offset 0)
+		' * int a (offset 1)
+call main
+halt
+
+main:
+		' * Local variables:
+		' * double r (offset -4)
+		' * int i (offset -6)
+		enter 6
+
+#line	7
+		' * c = a
+		pusha 0
+		pushb 97
+		storeb
+
+#line	8
+		' * write c
+		pusha 0
+		loadb
+		outb
+
+#line	8
+		' * write 
+
+		pushb 10
+		outb
+
+#line	10
+		' * a = 1
+		pusha 1
+		pushi 1
+		storei
+
+#line	11
+		' * i = (int) 0 * 3
+		push BP
+		pushi -6
+		addi
+		pushb 48
+		b2i
+		pushi 3
+		muli
+		storei
+
+#line	13
+		' * write a
+		pusha 1
+		loadi
+		outi
+
+#line	13
+		' * write  
+		pushb 32
+		outb
+
+#line	14
+		' * write i
+		push BP
+		pushi -6
+		addi
+		loadi
+		outi
+
+#line	14
+		' * write 
+
+		pushb 10
+		outb
+
+#line	16
+		' * read r
+		push BP
+		pushi -4
+		addi
+		inf
+		storef
+
+#line	17
+		' * write (double) 2 * r
+		pushi 2
+		i2f
+		push BP
+		pushi -4
+		addi
+		loadf
+		mulf
+		outf
+
+#line	17
+		' * write 
+
+		pushb 10
+		outb
+
+#line	19
+		' * write (double) 3 - 4.5
+		pushi 3
+		i2f
+		pushf 4.5
+		subf
+		outf
+
+#line	19
+		' * write  
+		pushb 32
+		outb
+
+#line	20
+		' * write (double) 0 / 48.0
+		pushb 48
+		b2i
+		i2f
+		pushf 48.0
+		divf
+		outf
+
+#line	20
+		' * write  
+		pushb 32
+		outb
+
+#line	21
+		' * write 0 % 1
+		pushi 0
+		pushi 1
+		modi
+		outi
+
+#line	21
+		' * write  
+		pushb 32
+		outb
+
+#line	22
+		' * write 0 + 1
+		pushb 48
+		b2i
+		pushb 49
+		b2i
+		addi
+		outi
+
+#line	22
+		' * write 
+
+		pushb 10
+		outb
+
+#line	24
+		' * write 1 < 2
+		pushi 1
+		pushi 2
+		lti
+		outi
+
+#line	24
+		' * write  
+		pushb 32
+		outb
+
+#line	25
+		' * write 4 >= 3
+		pushi 4
+		pushi 3
+		gei
+		outi
+
+#line	25
+		' * write  
+		pushb 32
+		outb
+
+#line	26
+		' * write 5 == 5
+		pushi 5
+		pushi 5
+		eqi
+		outi
+
+#line	26
+		' * write  
+		pushb 32
+		outb
+
+#line	27
+		' * write 1 && 2
+		pushi 1
+		pushi 2
+		and
+		outi
+
+#line	27
+		' * write  
+		pushb 32
+		outb
+
+#line	28
+		' * write 0 || 3
+		pushi 0
+		pushi 3
+		or
+		outi
+
+#line	28
+		' * write  
+		pushb 32
+		outb
+
+#line	29
+		' * write !0
+		pushi 0
+		not
+		outi
+
+#line	29
+		' * write 
+
+		pushb 10
+		outb
+		ret 0, 6, 0

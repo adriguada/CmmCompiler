@@ -1,0 +1,134 @@
+#source "../inputs/tests/ternary.txt"
+
+		' * Global variables:
+call main
+halt
+
+main:
+		' * Local variables:
+		' * int a (offset -2)
+		' * int b (offset -4)
+		' * int c (offset -6)
+		enter 6
+
+#line	6
+		' * b = 1
+		push BP
+		pushi -4
+		addi
+		pushi 1
+		storei
+
+#line	7
+		' * c = 2
+		push BP
+		pushi -6
+		addi
+		pushi 2
+		storei
+
+#line	9
+		' * a = b > c ? b : c
+		push BP
+		pushi -2
+		addi
+		push BP
+		pushi -4
+		addi
+		loadi
+		push BP
+		pushi -6
+		addi
+		loadi
+		gti
+		jz label1
+		push BP
+		pushi -4
+		addi
+		loadi
+		jmp label2
+label1:
+		push BP
+		pushi -6
+		addi
+		loadi
+label2:
+		storei
+
+#line	11
+		' * a = 1
+		push BP
+		pushi -2
+		addi
+		pushi 1
+		storei
+
+#line	12
+		' * b = 2
+		push BP
+		pushi -4
+		addi
+		pushi 2
+		storei
+
+#line	13
+		' * c = 3
+		push BP
+		pushi -6
+		addi
+		pushi 3
+		storei
+
+#line	15
+		' * b = b > c ? b > a ? b : a : c
+		push BP
+		pushi -4
+		addi
+		push BP
+		pushi -4
+		addi
+		loadi
+		push BP
+		pushi -6
+		addi
+		loadi
+		gti
+		jz label3
+		push BP
+		pushi -4
+		addi
+		loadi
+		push BP
+		pushi -2
+		addi
+		loadi
+		gti
+		jz label5
+		push BP
+		pushi -4
+		addi
+		loadi
+		jmp label6
+label5:
+		push BP
+		pushi -2
+		addi
+		loadi
+label6:
+		jmp label4
+label3:
+		push BP
+		pushi -6
+		addi
+		loadi
+label4:
+		storei
+
+#line	17
+		' * write a
+		push BP
+		pushi -2
+		addi
+		loadi
+		outi
+		ret 0, 6, 0
